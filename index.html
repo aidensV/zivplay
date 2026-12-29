@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#d94a3d" />
+    <title>ZivPlay — Pasar Ceria</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app" data-screen="intro" aria-label="ZivPlay Pasar Ceria">
+      <!-- Latar cerita kebun & langit (full-bleed responsif) -->
+      <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+      <!-- Efek partikel lembut (kupu-kupu, kelopak, kilau) -->
+      <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+      <!-- Tenda kios bergaris merah-krem & bendera kecil -->
+      <div id="awning-layer" class="awning-layer" aria-hidden="true"></div>
+
+      <!-- Tombol navigasi & kontrol suara ramah anak -->
+      <header class="hud" aria-label="Kontrol permainan">
+        <div class="hud-left">
+          <button
+            id="btn-home"
+            class="hud-btn hud-home"
+            type="button"
+            aria-label="Kembali ke beranda"
+            title="Beranda"
+          >
+            <span class="btn-icon" id="icon-home"></span>
+          </button>
+        </div>
+
+        <nav id="progress-bar" class="progress-bar" aria-label="Kemajuan bermain"></nav>
+
+        <div class="hud-right">
+          <button
+            id="btn-replay-voice"
+            class="hud-btn hud-replay"
+            type="button"
+            aria-label="Ulangi suara"
+            title="Ulangi suara"
+          >
+            <span class="btn-icon" id="icon-replay"></span>
+          </button>
+          <button
+            id="btn-sound"
+            class="hud-btn hud-sound"
+            type="button"
+            aria-label="Matikan atau nyalakan suara"
+            aria-pressed="false"
+            title="Suara"
+          >
+            <span class="btn-icon" id="icon-sound"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- LAYAR PEMBUKA: Pasar Ceria langsung terlihat -->
+      <section id="screen-intro" class="screen screen-intro" aria-label="Layar pembuka">
+        <div class="intro-stage">
+          <div class="intro-hero">
+            <div class="intro-title-group">
+              <div class="brand-pill" aria-label="ZivPlay">ZivPlay</div>
+              <h1 class="game-title">Pasar Ceria</h1>
+              <button id="btn-start" class="play-btn" type="button">
+                <span class="play-btn-icon" id="icon-play" aria-hidden="true"></span>
+                <span>Mulai</span>
+              </button>
+            </div>
+
+            <div class="intro-mascot" id="intro-mascot" aria-hidden="true"></div>
+          </div>
+
+          <div class="counter-wrap intro-counter-wrap">
+            <div class="stall-counter" aria-hidden="true">
+              <div class="counter-wood-top"></div>
+              <div class="counter-wood-lip"></div>
+              <div class="counter-wood-front"></div>
+            </div>
+            <div id="intro-showcase" class="intro-showcase" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR BERMAIN: Satu adegan kios pasar buah terpandu -->
+      <section id="screen-play" class="screen screen-play" aria-label="Area bermain" hidden>
+        <div class="play-stage">
+          <div class="play-upper">
+            <div class="mascot-area">
+              <div id="play-mascot" class="play-mascot" aria-hidden="true"></div>
+            </div>
+
+            <div class="bubble-area">
+              <div id="speech-bubble" class="speech-bubble" data-tone="guide" role="status" aria-live="polite">
+                <p id="instruction-text" class="instruction-text"></p>
+                <div id="visual-hint" class="visual-hint" aria-hidden="true"></div>
+              </div>
+              <button
+                id="btn-next-step"
+                class="next-pill"
+                type="button"
+                aria-label="Lanjut ke aktivitas berikutnya"
+                hidden
+              >
+                <span id="next-pill-label">Lanjut</span>
+                <span id="icon-next" class="next-pill-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="counter-wrap play-counter-wrap">
+            <div class="stall-counter" aria-hidden="true">
+              <div class="counter-wood-top"></div>
+              <div class="counter-wood-lip"></div>
+              <div class="counter-wood-front"></div>
+            </div>
+
+            <div class="counter-content">
+              <div id="fruits-zone" class="fruits-zone" role="group" aria-label="Pilihan buah"></div>
+
+              <div id="basket-zone" class="basket-zone" aria-hidden="true">
+                <div id="basket-wrap" class="basket-wrap">
+                  <div id="basket-back" class="basket-back"></div>
+                  <div id="basket-items" class="basket-items"></div>
+                  <div id="basket-front" class="basket-front"></div>
+                </div>
+                <div id="basket-badge" class="basket-badge" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR AKHIR PIKNIK -->
+      <section id="screen-picnic" class="screen screen-picnic" aria-label="Akhir piknik" hidden>
+        <div class="picnic-stage">
+          <div class="picnic-header">
+            <h2 class="picnic-title">Piknik Siap!</h2>
+            <p class="picnic-subtitle">Terima kasih sudah membantu Zivi!</p>
+          </div>
+
+          <div class="picnic-scene">
+            <div class="picnic-blanket" aria-hidden="true"></div>
+            <div class="picnic-actors">
+              <div id="picnic-mascot" class="picnic-mascot" aria-hidden="true"></div>
+              <div id="picnic-basket-display" class="picnic-basket-display" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="picnic-actions">
+            <button id="btn-play-again" class="action-btn action-primary" type="button">
+              <span class="action-icon" id="icon-again" aria-hidden="true"></span>
+              <span>Main Lagi</span>
+            </button>
+            <button id="btn-go-home" class="action-btn action-secondary" type="button">
+              <span class="action-icon" id="icon-home-end" aria-hidden="true"></span>
+              <span>Pulang</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transisi lembut antaraktivitas -->
+      <div id="transition-banner" class="transition-banner" hidden aria-live="polite">
+        <div class="transition-card">
+          <div id="transition-icons" class="transition-icons" aria-hidden="true"></div>
+          <p id="transition-text" class="transition-text"></p>
+        </div>
+      </div>
+
+      <!-- Lapisan animasi buah terbang & efek kilau sentuhan -->
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    </main>
+
+    <script src="js/voice-manifest.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
