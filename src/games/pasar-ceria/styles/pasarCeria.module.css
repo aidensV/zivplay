@@ -1,0 +1,1660 @@
+/* ZivPlay — Pasar Ceria (CSS Modules)
+ * Gaya buku cerita anak: cerah, hangat, kontras tinggi, membulat,
+ * responsif penuh portrait & landscape tanpa scroll dan tanpa potongan.
+ * Animasi interaktif utama dikelola oleh Motion (bukan double-animation CSS).
+ */
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop,
+.ambientLayer,
+.awningLayer,
+.fxLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop {
+  z-index: 0;
+}
+
+/* Detail latar ringan (CSS) */
+.cloud {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloudA {
+  animation: cloudDrift 28s ease-in-out infinite alternate;
+}
+
+.cloudB {
+  animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+}
+
+.cloudC {
+  animation: cloudDrift 22s ease-in-out infinite alternate;
+}
+
+.sunGroup {
+  animation: sunGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-22px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes sunGlow {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ambientLayer {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.butterfly {
+  position: absolute;
+  width: clamp(26px, 3.6vw, 42px);
+  height: auto;
+  opacity: 0.92;
+  animation: butterflyFloat 9s ease-in-out infinite;
+}
+
+.butterfly1 {
+  top: 24%;
+  left: 8%;
+  animation-duration: 10s;
+}
+
+.butterfly2 {
+  top: 32%;
+  right: 9%;
+  animation-duration: 12s;
+  animation-delay: -3s;
+}
+
+@keyframes butterflyFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg) scale(1);
+  }
+  25% {
+    transform: translate(18px, -14px) rotate(8deg) scale(0.95);
+  }
+  50% {
+    transform: translate(34px, 6px) rotate(-4deg) scale(1.04);
+  }
+  75% {
+    transform: translate(12px, 16px) rotate(6deg) scale(0.96);
+  }
+}
+
+/* ---------- TENDA KIOS ---------- */
+.awningLayer {
+  z-index: 2;
+  bottom: auto;
+  height: clamp(92px, 16vh, 156px);
+  transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.4s ease;
+}
+
+.buntingGroup {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: buntingSway 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes buntingSway {
+  from {
+    transform: rotate(-0.6deg);
+  }
+  to {
+    transform: rotate(0.6deg);
+  }
+}
+
+.app[data-screen='picnic'] .awningLayer {
+  transform: translateY(-62%);
+  opacity: 0.18;
+}
+
+/* ---------- PROGRESS BAR ---------- */
+.progressBar {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 8px);
+  padding: 5px 10px;
+  background: rgba(255, 248, 234, 0.94);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  pointer-events: auto;
+}
+
+.progressDot {
+  position: relative;
+  width: clamp(28px, 4.4vw, 36px);
+  height: clamp(28px, 4.4vw, 36px);
+  border-radius: 50%;
+  background: #f2e4c7;
+  border: 2.2px solid rgba(74, 44, 29, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  opacity: 0.58;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background 0.25s ease;
+}
+
+.progressDot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.progressDotActive {
+  opacity: 1;
+  background: #fff3b0;
+  border-color: var(--ink);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 3px rgba(255, 209, 71, 0.55);
+}
+
+.progressDotDone {
+  opacity: 1;
+  background: #c8f1dc;
+  border-color: #217a65;
+}
+
+.doneStar {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- LAYAR UMUM ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- MEJA KAYU KIOS ---------- */
+.counterWrap {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.stallCounter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.counterWoodTop {
+  height: 38%;
+  min-height: 46px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(104, 56, 22, 0.08) 0px,
+      rgba(104, 56, 22, 0.08) 3px,
+      transparent 3px,
+      transparent 110px
+    ),
+    linear-gradient(180deg, #edc181 0%, var(--wood-top) 52%, #cf9150 100%);
+  border-top: 4px solid var(--ink);
+  box-shadow: inset 0 5px 0 rgba(255, 245, 220, 0.45);
+}
+
+.counterWoodLip {
+  height: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #b56f32 0%, var(--wood-lip) 100%);
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 6px 12px rgba(74, 44, 29, 0.25);
+}
+
+.counterWoodFront {
+  flex: 1;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(74, 44, 29, 0.2) 0px,
+      rgba(74, 44, 29, 0.2) 3px,
+      rgba(255, 220, 170, 0.06) 3px,
+      rgba(255, 220, 170, 0.06) 6px,
+      transparent 6px,
+      transparent 92px
+    ),
+    linear-gradient(180deg, #9d5b28 0%, var(--wood-front) 55%, var(--wood-dark) 100%);
+  box-shadow: inset 0 8px 14px rgba(42, 20, 8, 0.28);
+}
+
+/* ---------- LAYAR PEMBUKA (INTRO) ---------- */
+.introStage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: clamp(72px, 13vh, 118px);
+}
+
+.introHero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 54px);
+  padding: 0 clamp(16px, 4vw, 48px) clamp(14px, 2.8vh, 28px);
+  min-height: 0;
+}
+
+.introTitleGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  text-align: center;
+  gap: clamp(8px, 1.8vh, 14px);
+  padding-bottom: clamp(6px, 1.5vh, 16px);
+  z-index: 4;
+}
+
+.brandPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  color: var(--red);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.gameTitle {
+  margin: 0;
+  padding: 6px clamp(16px, 3vw, 28px) 8px;
+  border-radius: 28px;
+  background: rgba(255, 248, 234, 0.94);
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 5px 0 rgba(74, 44, 29, 0.24),
+    0 12px 24px rgba(74, 44, 29, 0.16);
+  font-size: clamp(2.15rem, 6.6vw, 4.4rem);
+  line-height: 1.04;
+  font-weight: 900;
+  color: #cf3d2f;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.01em;
+}
+
+.playBtn {
+  margin-top: clamp(4px, 1.2vh, 12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(14px, 2.2vh, 18px) clamp(32px, 5vw, 48px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #35b49b 0%, var(--teal) 55%, var(--teal-dark) 100%);
+  border: 4px solid var(--ink);
+  box-shadow:
+    0 7px 0 var(--ink),
+    0 14px 24px rgba(74, 44, 29, 0.28),
+    inset 0 4px 0 rgba(255, 255, 255, 0.34);
+  color: #fffdf6;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.playBtn:active {
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.playBtnIcon {
+  width: clamp(26px, 3.6vw, 34px);
+  height: clamp(26px, 3.6vw, 34px);
+  display: inline-flex;
+}
+
+.playBtnIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.introMascot {
+  align-self: flex-end;
+  width: clamp(150px, 28vh, 250px);
+  height: clamp(154px, 29vh, 258px);
+  margin-bottom: -18px;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.introCounterWrap {
+  height: clamp(114px, 21vh, 176px);
+  z-index: 4;
+}
+
+.introShowcase {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 38px);
+  padding: 4px clamp(14px, 18vw, 180px) 0 14px;
+  transform: translateY(-6%);
+  pointer-events: none;
+}
+
+.showcaseFruit {
+  width: clamp(62px, 12.5vh, 114px);
+  height: clamp(62px, 12.5vh, 114px);
+  filter: drop-shadow(0 6px 8px rgba(74, 44, 29, 0.16));
+}
+
+/* ---------- LAYAR BERMAIN ---------- */
+.playStage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: clamp(72px, 12vh, 108px);
+  min-height: 0;
+}
+
+.playUpper {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 2.6vw, 30px);
+  padding: 0 clamp(12px, 3.2vw, 40px);
+  min-height: 0;
+  position: relative;
+  z-index: 4;
+}
+
+.mascotArea {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.playMascot {
+  width: clamp(124px, 22vh, 210px);
+  height: clamp(128px, 22.8vh, 216px);
+  margin-bottom: -18px;
+}
+
+.bubbleArea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+  max-width: min(560px, 64vw);
+  margin-bottom: clamp(10px, 2vh, 22px);
+}
+
+.speechBubble {
+  position: relative;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: clamp(10px, 1.8vh, 16px) clamp(16px, 2.6vw, 24px);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.24), 0 12px 24px rgba(74, 44, 29, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.2vh, 10px);
+  min-width: min(230px, 56vw);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.speechBubble::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  bottom: 22px;
+  width: 24px;
+  height: 24px;
+  background: inherit;
+  border-left: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  transform: rotate(45deg);
+  border-bottom-left-radius: 5px;
+}
+
+.speechBubble[data-tone='success'] {
+  background: #e6fbef;
+  border-color: #1f7a65;
+}
+
+.speechBubble[data-tone='success']::before {
+  border-color: #1f7a65;
+}
+
+.speechBubble[data-tone='hint'] {
+  background: #fff1d9;
+  border-color: #b76922;
+}
+
+.speechBubble[data-tone='hint']::before {
+  border-color: #b76922;
+}
+
+.instructionText {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.12rem, 2.5vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+/* ---------- PETUNJUK GAMBAR PRABACA ---------- */
+.visualHint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 14px);
+  min-height: 36px;
+}
+
+.hintSwatch {
+  width: clamp(32px, 5vw, 44px);
+  height: clamp(32px, 5vw, 44px);
+  border-radius: 50%;
+  border: 3.5px solid var(--ink);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.45), 0 3px 0 rgba(74, 44, 29, 0.22);
+}
+
+.isRed {
+  background: radial-gradient(circle at 35% 30%, #ff8b78, #df3c30 68%, #a61d22);
+}
+
+.isGreen {
+  background: radial-gradient(circle at 35% 30%, #bef468, #63be38 68%, #358320);
+}
+
+.hintChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 5.8vw, 52px);
+  height: clamp(38px, 5.8vw, 52px);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2.5px dashed rgba(74, 44, 29, 0.38);
+  padding: 3px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.isGhost svg {
+  opacity: 0.32;
+  filter: grayscale(0.6);
+}
+
+.isFilled {
+  background: #d8f8e5;
+  border: 2.8px solid #1f7a65;
+  transform: scale(1.06);
+}
+
+.chipCheck {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 20px;
+  height: 20px;
+}
+
+.hintSizePair {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 2px 6px;
+}
+
+.hintSizeItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.hintSizeBig {
+  width: clamp(46px, 7vw, 58px);
+  height: clamp(46px, 7vw, 58px);
+}
+
+.hintSizeSmall {
+  width: clamp(28px, 4.4vw, 36px);
+  height: clamp(28px, 4.4vw, 36px);
+}
+
+.isTarget {
+  background: #fff3b0;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.55);
+}
+
+.isDim {
+  opacity: 0.32;
+}
+
+.hintArrow {
+  width: 22px;
+  height: 22px;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hintCountSlots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countSlot {
+  position: relative;
+  width: clamp(46px, 6.8vw, 58px);
+  height: clamp(46px, 6.8vw, 58px);
+  border-radius: 16px;
+  background: #fffdf7;
+  border: 3px dashed rgba(74, 44, 29, 0.42);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.countSlot svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.28;
+}
+
+.countSlot.isFilled {
+  background: #fff5c4;
+  border: 3px solid #1f7a65;
+  transform: none;
+}
+
+.countSlot.isFilled svg {
+  opacity: 1;
+}
+
+.countSlotNum {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2.5px solid #fffdf6;
+  color: #fffdf6;
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orderSizeCompare {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.hintChipBig {
+  width: clamp(46px, 7vw, 58px);
+  height: clamp(46px, 7vw, 58px);
+  border-radius: 50%;
+}
+
+.isTargetBig {
+  background: #fff3b0;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 3px rgba(255, 209, 71, 0.55);
+}
+
+.orderSizeRefSmall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(22px, 3.6vw, 28px);
+  height: clamp(22px, 3.6vw, 28px);
+  opacity: 0.34;
+  filter: grayscale(0.35);
+  pointer-events: none;
+}
+
+.orderRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(74, 44, 29, 0.16);
+}
+
+.orderNumBadge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fffdf6;
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+}
+
+.nextPill {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #35b49b 0%, var(--teal) 100%);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  color: #fffdf6;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 900;
+}
+
+.nextPill:active {
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.nextPillIcon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+}
+
+.nextPillIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- AREA BUAH & KERANJANG ---------- */
+.playCounterWrap {
+  height: clamp(210px, 40vh, 300px);
+  z-index: 5;
+}
+
+.counterContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 40px);
+  padding: 0 clamp(12px, 3vw, 36px) calc(12px + var(--safe-bottom));
+}
+
+.fruitsZone {
+  flex: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 2.8vw, 34px);
+  max-width: 820px;
+  transform: translateY(-30%);
+}
+
+.modeOrder {
+  gap: clamp(6px, 1.6vw, 20px);
+}
+
+.modeExplore {}
+
+.fruitBtn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: 28px;
+  background: transparent;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.fruitVisual {
+  width: clamp(92px, 15.5vw, 150px);
+  height: clamp(92px, 15.5vw, 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sizeBig .fruitVisual {
+  width: clamp(118px, 19vw, 178px);
+  height: clamp(118px, 19vw, 178px);
+}
+
+.sizeSmall .fruitVisual {
+  width: clamp(64px, 10.5vw, 96px);
+  height: clamp(64px, 10.5vw, 96px);
+}
+
+.modeOrder .fruitBtn .fruitVisual {
+  width: clamp(72px, 11.4vw, 116px);
+  height: clamp(72px, 11.4vw, 116px);
+}
+
+.modeOrder .fruitBtn.sizeBig .fruitVisual {
+  width: clamp(90px, 14.2vw, 142px);
+  height: clamp(90px, 14.2vw, 142px);
+}
+
+.modeOrder .fruitBtn.sizeSmall .fruitVisual {
+  width: clamp(50px, 8vw, 78px);
+  height: clamp(50px, 8vw, 78px);
+}
+
+.isCollected {
+  pointer-events: none;
+}
+
+.isGuided {
+  z-index: 2;
+}
+
+.guideHalo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 96, 0.58) 0%, rgba(255, 224, 96, 0) 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.guideHand {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: clamp(34px, 4.8vw, 46px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(74, 44, 29, 0.28));
+}
+
+.fruitLabel {
+  margin-top: -6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.22);
+  font-size: clamp(0.84rem, 1.8vw, 1.05rem);
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.fruitExploredStar {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: clamp(24px, 3.6vw, 32px);
+  height: clamp(24px, 3.6vw, 32px);
+  pointer-events: none;
+}
+
+/* ---------- KERANJANG ANYAMAN ---------- */
+.basketZone {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform: translateY(-26%);
+}
+
+.basketWrap {
+  position: relative;
+  width: clamp(128px, 19vw, 196px);
+  aspect-ratio: 210 / 155;
+  transform-origin: center bottom;
+}
+
+.basketBack,
+.basketFront,
+.basketItems {
+  position: absolute;
+  inset: 0;
+}
+
+.basketBack {
+  z-index: 1;
+}
+
+.basketItems {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.basketFront {
+  z-index: 3;
+}
+
+.basketFruit {
+  position: absolute;
+  width: 44%;
+  height: 54%;
+  transform-origin: center bottom;
+}
+
+.isBigFruit {
+  width: 48%;
+  height: 58%;
+}
+
+.isSmallFruit {
+  width: 34%;
+  height: 42%;
+}
+
+.basketBadge {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  z-index: 5;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- LAYAR AKHIR PIKNIK ---------- */
+.picnicStage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(68px, 11vh, 96px) 16px calc(20px + var(--safe-bottom));
+  gap: 10px;
+  position: relative;
+  z-index: 4;
+}
+
+.picnicHeader {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.picnicTitle {
+  margin: 0;
+  font-size: clamp(2.1rem, 6.4vw, 3.8rem);
+  font-weight: 900;
+  color: #fffdf5;
+  -webkit-text-stroke: 2.8px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--ink), 0 10px 20px rgba(74, 44, 29, 0.25);
+}
+
+.picnicSubtitle {
+  margin: 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 248, 234, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.22);
+  font-size: clamp(1rem, 2.3vw, 1.35rem);
+  font-weight: 900;
+}
+
+.picnicScene {
+  position: relative;
+  width: min(760px, 96vw);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(10px, 2vh, 24px);
+}
+
+.picnicBlanket {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 96%);
+  height: clamp(86px, 16vh, 132px);
+  border-radius: 50% / 38%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(223, 75, 60, 0.42) 0px,
+      rgba(223, 75, 60, 0.42) 24px,
+      transparent 24px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(223, 75, 60, 0.34) 0px,
+      rgba(223, 75, 60, 0.34) 20px,
+      transparent 20px,
+      transparent 40px
+    ),
+    #fff6e3;
+  border: 4px solid var(--ink);
+  box-shadow: 0 10px 24px rgba(42, 74, 24, 0.28);
+}
+
+.picnicActors {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 44px);
+  margin-bottom: clamp(18px, 4vh, 38px);
+}
+
+.picnicMascot {
+  position: relative;
+  width: clamp(150px, 28vh, 230px);
+  height: clamp(154px, 29vh, 236px);
+}
+
+.picnicMascot::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -4px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(74, 44, 29, 0.2);
+  z-index: -1;
+}
+
+.picnicBasketDisplay {
+  position: relative;
+  width: clamp(156px, 27vh, 240px);
+  aspect-ratio: 210 / 155;
+}
+
+.picnicActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vw, 20px);
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(12px, 1.9vh, 16px) clamp(24px, 3.8vw, 36px);
+  border-radius: 999px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink), 0 10px 18px rgba(74, 44, 29, 0.24);
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  font-weight: 900;
+}
+
+.actionBtn:active {
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.actionPrimary {
+  background: linear-gradient(180deg, #35b49b 0%, var(--teal) 100%);
+  color: #fffdf6;
+}
+
+.actionSecondary {
+  background: linear-gradient(180deg, #fffdf7 0%, #fae4b8 100%);
+  color: var(--ink);
+}
+
+.actionIcon {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+}
+
+.actionIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- TRANSISI ANTARAKTIVITAS (DI BAWAH HUD z-index: 60!) ---------- */
+.transitionBanner {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(74, 44, 29, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.transitionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 30px;
+  border-radius: 32px;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink), 0 18px 34px rgba(74, 44, 29, 0.3);
+  max-width: 88vw;
+  text-align: center;
+}
+
+.transitionIcons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tIcon {
+  width: clamp(42px, 8vw, 56px);
+  height: clamp(42px, 8vw, 56px);
+}
+
+.tIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.transitionText {
+  margin: 0;
+  font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* ---------- EFEK PARTIKEL & BUAH TERBANG ---------- */
+.fxLayer {
+  z-index: 40;
+  overflow: hidden;
+}
+
+.flyingFruit {
+  position: fixed;
+  pointer-events: none;
+  transform-origin: center;
+  z-index: 45;
+  will-change: transform, opacity;
+}
+
+.sparkle {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 46;
+}
+
+.floatingNum {
+  position: fixed;
+  pointer-events: none;
+  z-index: 48;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--gold);
+  -webkit-text-stroke: 2.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--ink);
+}
+
+/* ---------- RESPONSIF PORTRAIT ---------- */
+@media (orientation: portrait) {
+  .awningLayer {
+    height: clamp(72px, 11vh, 112px);
+  }
+
+  .introStage {
+    padding-top: clamp(64px, 10vh, 96px);
+  }
+
+  .introHero {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.4vh, 24px);
+    padding: 4px 14px clamp(18px, 3.2vh, 36px);
+  }
+
+  .introTitleGroup {
+    padding-bottom: 6px;
+    gap: clamp(8px, 1.5vh, 14px);
+  }
+
+  .gameTitle {
+    font-size: clamp(2rem, 8.8vw, 3.6rem);
+    padding: 5px 18px 7px;
+  }
+
+  .introMascot {
+    align-self: center;
+    width: clamp(138px, 21vh, 216px);
+    height: clamp(142px, 21.8vh, 222px);
+    margin-bottom: 0;
+  }
+
+  .introCounterWrap {
+    height: clamp(104px, 16vh, 152px);
+  }
+
+  .introShowcase {
+    align-items: center;
+    padding: 4px 10px 10px;
+    transform: translateY(-2%);
+    gap: clamp(6px, 2.4vw, 22px);
+  }
+
+  .showcaseFruit {
+    width: clamp(54px, 15vw, 90px);
+    height: clamp(54px, 15vw, 90px);
+  }
+
+  .playUpper {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .bubbleArea {
+    align-items: center;
+    max-width: min(92vw, 480px);
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .nextPill {
+    margin-top: 6px;
+  }
+
+  .speechBubble {
+    min-width: min(260px, 88vw);
+    padding: 10px 14px;
+  }
+
+  .speechBubble::before {
+    left: 50%;
+    bottom: -13px;
+    transform: translateX(-50%) rotate(-45deg);
+  }
+
+  .playMascot {
+    width: clamp(128px, 19vh, 178px);
+    height: clamp(132px, 19.6vh, 184px);
+    margin-bottom: -14px;
+  }
+
+  .playCounterWrap {
+    height: clamp(276px, 40vh, 370px);
+  }
+
+  .counterWoodTop {
+    height: 46%;
+    min-height: 88px;
+  }
+
+  .counterContent {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 10px calc(14px + var(--safe-bottom));
+    overflow: hidden;
+  }
+
+  .fruitsZone {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    align-items: flex-start;
+    padding-top: 12px;
+    transform: none;
+    gap: clamp(8px, 2.5vw, 22px);
+  }
+
+  .modeExplore {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    align-content: center;
+    padding-top: 8px;
+    gap: 8px 18px;
+  }
+
+  .modeExplore .fruitBtn {
+    padding: 4px 8px;
+  }
+
+  .modeExplore .fruitBtn .fruitVisual {
+    width: clamp(72px, 20vw, 116px);
+    height: clamp(72px, 20vw, 116px);
+  }
+
+  .modeOrder {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-end;
+    align-self: stretch;
+    flex: 0 0 46%;
+    padding-bottom: 10px;
+    gap: clamp(2px, 1.2vw, 12px);
+    transform: none;
+  }
+
+  .modeOrder .fruitBtn {
+    padding: 2px;
+  }
+
+  .modeOrder .fruitBtn .fruitVisual {
+    width: clamp(50px, 15.2vw, 94px);
+    height: clamp(50px, 15.2vw, 94px);
+  }
+
+  .modeOrder .fruitBtn.sizeBig .fruitVisual {
+    width: clamp(66px, 19.6vw, 116px);
+    height: clamp(66px, 19.6vw, 116px);
+  }
+
+  .modeOrder .fruitBtn.sizeSmall .fruitVisual {
+    width: clamp(38px, 11vw, 66px);
+    height: clamp(38px, 11vw, 66px);
+  }
+
+  .basketZone {
+    flex: 0 0 auto;
+    transform: none;
+    margin-top: 0;
+  }
+
+  .basketWrap {
+    width: clamp(118px, 31vw, 168px);
+  }
+
+  .picnicActors {
+    gap: 8px;
+  }
+
+  .picnicMascot {
+    width: clamp(140px, 36vw, 210px);
+    height: clamp(144px, 37vw, 216px);
+  }
+
+  .picnicBasketDisplay {
+    width: clamp(142px, 38vw, 220px);
+  }
+}
+
+/* Portrait sempit (mis. 320x568 & 360x640) */
+@media (max-width: 380px) {
+  .progressBar {
+    padding: 3px 6px;
+    gap: 3px;
+    border-width: 2.5px;
+  }
+
+  .progressDot {
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+    border-width: 2px;
+  }
+
+  .doneStar {
+    width: 11px;
+    height: 11px;
+    right: -3px;
+    bottom: -3px;
+  }
+
+  .orderRow {
+    gap: 5px;
+    padding: 2px 7px;
+  }
+
+  .hintChip {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hintChipBig {
+    width: 42px;
+    height: 42px;
+  }
+
+  .orderSizeRefSmall {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Portrait pendek */
+@media (orientation: portrait) and (max-height: 760px) {
+  .introMascot {
+    width: 132px;
+    height: 136px;
+  }
+
+  .introCounterWrap {
+    height: 102px;
+  }
+
+  .showcaseFruit {
+    width: 56px;
+    height: 56px;
+  }
+
+  .playMascot {
+    width: 102px;
+    height: 106px;
+  }
+
+  .playCounterWrap {
+    height: clamp(248px, 36vh, 274px);
+  }
+
+  .basketWrap {
+    width: 112px;
+  }
+
+  .instructionText {
+    font-size: 1.04rem;
+  }
+
+  .fruitBtn .fruitVisual {
+    width: 82px;
+    height: 82px;
+  }
+
+  .fruitBtn.sizeBig .fruitVisual {
+    width: 104px;
+    height: 104px;
+  }
+
+  .fruitBtn.sizeSmall .fruitVisual {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 600px) {
+  .introStage {
+    padding-top: 58px;
+  }
+
+  .introHero {
+    gap: 6px;
+    padding-bottom: 14px;
+  }
+
+  .introMascot {
+    width: 118px;
+    height: 122px;
+  }
+
+  .playBtn {
+    padding: 11px 30px;
+    font-size: 1.28rem;
+  }
+
+  .introCounterWrap {
+    height: 92px;
+  }
+
+  .showcaseFruit {
+    width: 52px;
+    height: 52px;
+  }
+
+  .modeExplore .fruitBtn .fruitVisual {
+    width: 68px;
+    height: 68px;
+  }
+
+  .modeExplore {
+    gap: 4px 16px;
+    padding-top: 6px;
+  }
+}
+
+/* Landscape pendek (HP miring, mis. 844x390 & 667x375) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .awningLayer {
+    height: 56px;
+  }
+
+  .progressDot {
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+  }
+
+  .introStage,
+  .playStage {
+    padding-top: 54px;
+  }
+
+  .introHero {
+    padding-bottom: 14px;
+  }
+
+  .introMascot {
+    width: 120px;
+    height: 124px;
+    margin-bottom: -14px;
+  }
+
+  .gameTitle {
+    font-size: 2rem;
+    padding: 4px 18px 6px;
+  }
+
+  .playBtn {
+    padding: 9px 26px;
+    font-size: 1.2rem;
+  }
+
+  .introCounterWrap {
+    height: 84px;
+  }
+
+  .introShowcase {
+    transform: translateY(-4%);
+    padding-top: 2px;
+  }
+
+  .showcaseFruit {
+    width: 58px;
+    height: 58px;
+  }
+
+  .playMascot {
+    width: 102px;
+    height: 106px;
+    margin-bottom: -14px;
+  }
+
+  .speechBubble {
+    padding: 7px 14px;
+    border-radius: 20px;
+    gap: 4px;
+  }
+
+  .instructionText {
+    font-size: 1rem;
+  }
+
+  .hintChip,
+  .countSlot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hintSwatch {
+    width: 28px;
+    height: 28px;
+  }
+
+  .playCounterWrap {
+    height: 148px;
+  }
+
+  .fruitsZone {
+    transform: translateY(-20%);
+  }
+
+  .fruitBtn .fruitVisual {
+    width: 82px;
+    height: 82px;
+  }
+
+  .fruitBtn.sizeBig .fruitVisual {
+    width: 102px;
+    height: 102px;
+  }
+
+  .fruitBtn.sizeSmall .fruitVisual {
+    width: 56px;
+    height: 56px;
+  }
+
+  .modeOrder .fruitBtn .fruitVisual {
+    width: 68px;
+    height: 68px;
+  }
+
+  .modeOrder .fruitBtn.sizeBig .fruitVisual {
+    width: 86px;
+    height: 86px;
+  }
+
+  .modeOrder .fruitBtn.sizeSmall .fruitVisual {
+    width: 48px;
+    height: 48px;
+  }
+
+  .basketWrap {
+    width: 112px;
+  }
+
+  .picnicStage {
+    padding-top: 48px;
+    padding-bottom: 10px;
+    gap: 4px;
+  }
+
+  .picnicTitle {
+    font-size: 1.9rem;
+  }
+
+  .picnicSubtitle {
+    font-size: 0.92rem;
+    padding: 4px 12px;
+  }
+
+  .picnicMascot {
+    width: 116px;
+    height: 120px;
+  }
+
+  .picnicBasketDisplay {
+    width: 124px;
+  }
+
+  .picnicBlanket {
+    height: 66px;
+  }
+
+  .actionBtn {
+    padding: 8px 20px;
+    font-size: 1rem;
+  }
+}

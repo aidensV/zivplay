@@ -1,0 +1,69 @@
+:root {
+  --ink: #4a2c1d;
+  --ink-soft: #6e4630;
+  --cream: #fff8ea;
+  --cream-deep: #f7e4be;
+  --red: #df4b3c;
+  --red-dark: #b33024;
+  --teal: #279480;
+  --teal-dark: #1b6d5e;
+  --gold: #ffd147;
+  --gold-dark: #d99512;
+  --wood-top: #e2ad6c;
+  --wood-mid: #c58242;
+  --wood-lip: #9f5f28;
+  --wood-front: #8b4f21;
+  --wood-dark: #683816;
+  --font-round: 'ui-rounded', 'SF Pro Rounded', 'Nunito', 'Quicksand', 'Noto Sans', 'Trebuchet MS', system-ui, sans-serif;
+  --hud-top: max(10px, env(safe-area-inset-top));
+  --hud-side: max(12px, env(safe-area-inset-left));
+  --hud-right: max(12px, env(safe-area-inset-right));
+  --safe-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #8ad8fa;
+  font-family: var(--font-round);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

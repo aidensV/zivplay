@@ -1,0 +1,86 @@
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: var(--hud-top) var(--hud-right) 0 var(--hud-side);
+  pointer-events: none;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.hudLeft,
+.hudRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hudBtn {
+  width: clamp(46px, 6.2vw, 56px);
+  height: clamp(46px, 6.2vw, 56px);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fffdf7 0%, #fcebc8 100%);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.34), 0 6px 14px rgba(74, 44, 29, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.hudBtn:active {
+  box-shadow: 0 1px 0 rgba(74, 44, 29, 0.34);
+}
+
+.btnIcon {
+  width: 64%;
+  height: 64%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnIcon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.isMuted {
+  background: linear-gradient(180deg, #f3ece0 0%, #dfd2bd 100%);
+}
+
+@media (max-width: 380px) {
+  .hud {
+    gap: 4px;
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+
+  .hudLeft,
+  .hudRight {
+    gap: 4px;
+  }
+
+  .hudBtn {
+    width: 44px;
+    height: 44px;
+    border-width: 2.5px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .hudBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
