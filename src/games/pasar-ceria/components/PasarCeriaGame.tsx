@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import { audioManager } from '../../../shared/audio/audioManager';
 import { HudControls } from '../../../shared/components/HudControls';
+import { setPageMeta } from '../../../shared/utils/pageMeta';
 import {
   AwningArt,
   BackdropArt,
@@ -79,6 +81,7 @@ function createInitialSnapshot(): GameSnapshot {
 }
 
 export const PasarCeriaGame: React.FC = () => {
+  const navigate = useNavigate();
   const [game, setGame] = useState<GameSnapshot>(createInitialSnapshot);
   const [muted, setMuted] = useState(() => audioManager.isMuted());
   const [transition, setTransition] = useState<TransitionState | null>(null);
@@ -971,6 +974,10 @@ export const PasarCeriaGame: React.FC = () => {
 
   /* ---------- INISIALISASI & CLEANUP ---------- */
   useEffect(() => {
+    setPageMeta(
+      'Pasar Ceria — ZivPlay',
+      'Bantu Zivi si kelinci menyiapkan bekal piknik di kios buah.'
+    );
     audioManager.init();
     audioManager.setLastText(INTRO_LAST_SPEECH);
     const unsubscribe = audioManager.subscribe((snap) => {
@@ -983,6 +990,12 @@ export const PasarCeriaGame: React.FC = () => {
       audioManager.stopAll();
     };
   }, [clearAllTimers]);
+
+  const goToMenu = useCallback(() => {
+    bumpRun();
+    audioManager.stopAll();
+    navigate('/');
+  }, [bumpRun, navigate]);
 
   const currentStepId = STEP_IDS[game.stepIndex];
   const zoneModeClass =
@@ -1050,18 +1063,23 @@ export const PasarCeriaGame: React.FC = () => {
 
       {/* Kontrol HUD bersama (selalu di atas transisi) */}
       <HudControls
-        showHome={game.screen !== 'intro'}
+        showHome
         showReplay={game.screen !== 'intro'}
         muted={muted}
         replayPulseKey={replayPulseKey}
-        homeIcon={<UiIcon name="home" />}
+        homeIcon={<UiIcon name={game.screen === 'play' ? 'home' : 'menu'} />}
+        homeLabel={game.screen === 'play' ? 'Kembali ke beranda' : 'Kembali ke menu ZivPlay'}
+        homeTitle={game.screen === 'play' ? 'Beranda' : 'Menu'}
         replayIcon={<UiIcon name="replay" />}
         soundIcon={<UiIcon name={muted ? 'sound-off' : 'sound-on'} />}
         progressBar={progressBar}
-        justifyEndOnly={game.screen === 'intro'}
         onHome={() => {
           audioManager.playTap();
-          goHome();
+          if (game.screen === 'play') {
+            goHome();
+          } else {
+            goToMenu();
+          }
         }}
         onReplay={handleReplay}
         onToggleSound={handleToggleSound}
@@ -1257,16 +1275,16 @@ export const PasarCeriaGame: React.FC = () => {
                 type="button"
                 onClick={() => {
                   audioManager.playTap();
-                  goHome();
+                  goToMenu();
                 }}
                 whileHover={{ y: -2, scale: 1.03 }}
                 whileTap={{ y: 3, scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 460, damping: 24 }}
               >
                 <span className={styles.actionIcon} id="icon-home-end" aria-hidden="true">
-                  <UiIcon name="home" />
+                  <UiIcon name="menu" />
                 </span>
-                <span>Pulang</span>
+                <span>Menu</span>
               </motion.button>
             </div>
           </div>

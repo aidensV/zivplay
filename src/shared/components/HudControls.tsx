@@ -8,7 +8,11 @@ interface HudControlsProps {
   muted: boolean;
   replayPulseKey: number;
   homeIcon: React.ReactNode;
+  homeLabel?: string;
+  homeTitle?: string;
   replayIcon: React.ReactNode;
+  replayLabel?: string;
+  replayTitle?: string;
   soundIcon: React.ReactNode;
   progressBar?: React.ReactNode;
   justifyEndOnly?: boolean;
@@ -23,7 +27,11 @@ export const HudControls: React.FC<HudControlsProps> = ({
   muted,
   replayPulseKey,
   homeIcon,
+  homeLabel = 'Kembali ke beranda',
+  homeTitle = 'Beranda',
   replayIcon,
+  replayLabel,
+  replayTitle,
   soundIcon,
   progressBar,
   justifyEndOnly,
@@ -42,8 +50,8 @@ export const HudControls: React.FC<HudControlsProps> = ({
             id="btn-home"
             className={`${styles.hudBtn} ${styles.hudHome}`}
             type="button"
-            aria-label="Kembali ke beranda"
-            title="Beranda"
+            aria-label={homeLabel}
+            title={homeTitle}
             onClick={onHome}
             whileHover={{ y: -2 }}
             whileTap={{ y: 2, scale: 0.92 }}
@@ -65,8 +73,8 @@ export const HudControls: React.FC<HudControlsProps> = ({
             id="btn-replay-voice"
             className={`${styles.hudBtn} ${styles.hudReplay} ${muted ? styles.isMuted : ''}`}
             type="button"
-            aria-label={muted ? 'Ulangi petunjuk' : 'Ulangi suara'}
-            title={muted ? 'Ulangi petunjuk' : 'Ulangi suara'}
+            aria-label={replayLabel ?? (muted ? 'Ulangi petunjuk' : 'Ulangi suara')}
+            title={replayTitle ?? (muted ? 'Ulangi petunjuk' : 'Ulangi suara')}
             onClick={onReplay}
             initial={replayPulseKey > 0 ? { scale: 1 } : false}
             animate={replayPulseKey > 0 ? { scale: [1, 1.14, 1] } : undefined}

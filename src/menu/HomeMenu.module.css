@@ -1,0 +1,512 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cloudA {
+  animation: menuCloud 30s ease-in-out infinite alternate;
+}
+
+.cloudB {
+  animation: menuCloud 36s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes menuCloud {
+  from { transform: translateX(-18px); }
+  to { transform: translateX(26px); }
+}
+
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding:
+    calc(var(--hud-top) + 34px)
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 30px);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 24px);
+}
+
+.heroMascot {
+  width: clamp(92px, 18vw, 152px);
+  height: clamp(92px, 18vw, 152px);
+  flex-shrink: 0;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.brandBadge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 5.4vw, 3.3rem);
+  line-height: 1.02;
+  font-weight: 900;
+  color: #fffdf6;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--ink);
+}
+
+.subtitle {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.92);
+  border: 2px solid var(--ink);
+  font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cardGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.8vw, 26px);
+}
+
+.gameCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 0 16px;
+  border-radius: 30px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink), 0 14px 28px rgba(74, 44, 29, 0.22);
+  overflow: hidden;
+  text-align: center;
+  touch-action: manipulation;
+  background: #fffaf0;
+}
+
+.cardMarket {
+  background: linear-gradient(180deg, #fff8eb 0%, #ffe8c8 100%);
+}
+
+.cardFarm {
+  background: linear-gradient(180deg, #f1fce9 0%, #d4f0bd 100%);
+}
+
+.cardArtMarket {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #98e0fb 0%, #e4f7ff 100%);
+  border-bottom: 3.5px solid var(--ink);
+  padding-bottom: 10px;
+}
+
+.miniAwning {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 22px;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.miniAwning span:nth-child(odd) {
+  background: #df4b3c;
+  border-radius: 0 0 10px 10px;
+}
+
+.miniAwning span:nth-child(even) {
+  background: #fff4de;
+  border-radius: 0 0 10px 10px;
+}
+
+.miniFruits,
+.miniFarmRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 1.4vw, 12px);
+  padding: 12px 10px 2px;
+}
+
+.cardArtFarm {
+  width: 100%;
+  background: linear-gradient(180deg, #87d6fa 0%, #cdefff 62%, #8ad164 63%, #68b950 100%);
+  border-bottom: 3.5px solid var(--ink);
+  padding: 14px 10px 10px;
+}
+
+.miniItem {
+  width: clamp(50px, 12vw, 90px);
+  height: clamp(50px, 12vw, 90px);
+  pointer-events: none;
+}
+
+.miniBarn {
+  width: clamp(56px, 13vw, 96px);
+  height: clamp(52px, 12vw, 88px);
+  pointer-events: none;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.cardTag {
+  font-size: clamp(0.82rem, 1.8vw, 0.96rem);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.cardPlayPill {
+  min-height: 44px;
+  padding: 7px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff7b5d 0%, #df4b3c 100%);
+  border: 3px solid var(--ink);
+  color: #fffdf6;
+  font-size: 1rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.cardPlayFarm {
+  background: linear-gradient(180deg, #4cc7ad 0%, #24927c 100%);
+}
+
+.playIcon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+}
+
+.playIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.progressBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff9e6;
+  border: 2.5px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+}
+
+.badgeIcon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+}
+
+.badgeIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- HP POTRET ---------- */
+@media (max-width: 620px) {
+  .stage {
+    padding-top: calc(var(--hud-top) + 46px);
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+
+  .heroMascot {
+    width: 78px;
+    height: 78px;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 390px;
+  }
+
+  .gameCard {
+    flex-direction: row;
+    padding: 0 12px 0 0;
+    gap: 10px;
+    text-align: left;
+    min-height: 132px;
+  }
+
+  .cardArtMarket,
+  .cardArtFarm {
+    width: 42%;
+    height: 100%;
+    border-bottom: none;
+    border-right: 3.5px solid var(--ink);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cardArtFarm {
+    background: linear-gradient(180deg, #87d6fa 0%, #cdefff 55%, #8ad164 56%, #68b950 100%);
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  .miniAwning {
+    height: 14px;
+  }
+
+  .miniFruits,
+  .miniFarmRow {
+    padding: 8px 4px;
+    gap: 2px;
+  }
+
+  .miniFarmRow {
+    margin-top: 12px;
+  }
+
+  .miniItem,
+  .miniBarn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cardBody {
+    flex: 1;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .cardPlayPill {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .heroMascot {
+    width: 66px;
+    height: 66px;
+  }
+
+  .gameCard {
+    min-height: 118px;
+  }
+
+  .cardTitle {
+    font-size: 1.12rem;
+  }
+}
+
+/* ---------- HP LANSKAP ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .stage {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    gap: 8px;
+  }
+
+  .hero {
+    gap: 10px;
+    padding-right: 52px;
+    padding-left: 52px;
+  }
+
+  .heroMascot {
+    width: 56px;
+    height: 56px;
+  }
+
+  .heroCopy {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brandBadge {
+    padding: 2px 10px;
+    font-size: 0.74rem;
+  }
+
+  .title {
+    font-size: 1.65rem;
+    text-shadow: 0 3px 0 var(--ink);
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 720px;
+    gap: 12px;
+  }
+
+  .gameCard {
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 0 8px;
+    gap: 6px;
+    text-align: center;
+    border-radius: 22px;
+    border-width: 3px;
+    box-shadow: 0 5px 0 var(--ink), 0 8px 18px rgba(74, 44, 29, 0.2);
+  }
+
+  .cardArtMarket,
+  .cardArtFarm {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 3px solid var(--ink);
+    padding: 0 0 6px;
+  }
+
+  .cardArtFarm {
+    padding-top: 8px;
+  }
+
+  .miniAwning {
+    height: 12px;
+  }
+
+  .miniFruits,
+  .miniFarmRow {
+    padding: 6px 4px 0;
+    margin-top: 0;
+    gap: 4px;
+  }
+
+  .miniItem,
+  .miniBarn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cardBody {
+    flex: initial;
+    align-items: center;
+    padding: 0 8px;
+    gap: 2px;
+  }
+
+  .cardTitle {
+    font-size: 1.1rem;
+  }
+
+  .cardTag {
+    font-size: 0.78rem;
+  }
+
+  .cardPlayPill {
+    display: inline-flex;
+    min-height: 36px;
+    padding: 4px 16px;
+    font-size: 0.88rem;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .progressBadge {
+    top: auto;
+    bottom: 12px;
+    right: 6px;
+    padding: 2px 6px;
+    gap: 3px;
+    font-size: 0.64rem;
+    border-width: 2px;
+    box-shadow: 0 2px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .badgeIcon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .heroMascot {
+    width: 50px;
+    height: 50px;
+  }
+
+  .miniItem,
+  .miniBarn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cardPlayPill {
+    min-height: 32px;
+    padding: 3px 14px;
+    font-size: 0.84rem;
+  }
+}

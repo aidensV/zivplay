@@ -9,15 +9,15 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'pwa-icon.svg'],
       manifest: {
-        name: 'ZivPlay — Pasar Ceria',
+        name: 'ZivPlay — Pasar Ceria & Peternakan Zivi',
         short_name: 'ZivPlay',
-        description: 'Bantu Zivi si kelinci menyiapkan bekal piknik di kios buah.',
+        description: 'Kumpulan permainan ramah anak usia 4 tahun bersama Zivi si kelinci: Pasar Ceria dan Peternakan Zivi.',
         lang: 'id',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         background_color: '#8ad8fa',
-        theme_color: '#d94a3d',
+        theme_color: '#279480',
         icons: [
           {
             src: '/pwa-icon.svg',

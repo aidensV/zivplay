@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ZivPlay — Pasar Ceria: mini-game berbahasa Indonesia ramah anak usia 4 tahun.",
+  "description": "ZivPlay — Kumpulan mini-game berbahasa Indonesia ramah anak usia 4 tahun: Pasar Ceria dan Peternakan Zivi.",
   "engines": {
     "node": ">=20.19.0"
   },

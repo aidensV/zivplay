@@ -1,0 +1,1508 @@
+/* ZivPlay — Peternakan Zivi (CSS Modules)
+ * Dunia peternakan hidup layar penuh, potret & lanskap tanpa scroll.
+ */
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop,
+.ambientLayer,
+.fxLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop {
+  z-index: 0;
+}
+
+.cloud {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloudA {
+  animation: farmCloudDrift 32s ease-in-out infinite alternate;
+}
+
+.cloudB {
+  animation: farmCloudDrift 38s ease-in-out infinite alternate-reverse;
+}
+
+.twinkle {
+  animation: starTwinkle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes farmCloudDrift {
+  from { transform: translateX(-20px); }
+  to { transform: translateX(28px); }
+}
+
+@keyframes starTwinkle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+.ambientLayer {
+  z-index: 1;
+}
+
+.firefly {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8b0 0%, rgba(255, 224, 92, 0.2) 65%, transparent 100%);
+  box-shadow: 0 0 12px 4px rgba(255, 224, 92, 0.55);
+  animation: fireflyFloat 6s ease-in-out infinite alternate;
+}
+
+.ff1 { top: 56%; left: 16%; }
+.ff2 { top: 64%; left: 48%; animation-delay: -2s; }
+.ff3 { top: 58%; right: 18%; animation-delay: -4s; }
+.ff4 { top: 72%; right: 32%; animation-delay: -1s; }
+
+@keyframes fireflyFloat {
+  from { transform: translate(0, 0) scale(0.8); opacity: 0.45; }
+  to { transform: translate(18px, -14px) scale(1.25); opacity: 1; }
+}
+
+/* ---------- HUD PROGRES ---------- */
+.progressBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.9);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.24);
+  pointer-events: auto;
+  max-width: min(62vw, 310px);
+}
+
+.progressDot {
+  position: relative;
+  width: clamp(28px, 6.2vw, 36px);
+  height: clamp(28px, 6.2vw, 36px);
+  border-radius: 50%;
+  background: #f5ebd4;
+  border: 2.5px solid #bda282;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.progressDot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.progressDotActive {
+  opacity: 1;
+  background: #fff7d1;
+  border-color: var(--ink);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px rgba(255, 209, 71, 0.65);
+}
+
+.progressDotDone {
+  opacity: 1;
+  background: #d8f6e8;
+  border-color: #218569;
+}
+
+.doneBadge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- LAYAR ---------- */
+.screen {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding:
+    calc(var(--hud-top) + 58px)
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- INTRO ---------- */
+.introStage {
+  width: 100%;
+  max-width: 980px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vh, 22px);
+}
+
+.introHero {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 34px);
+}
+
+.introTitleGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.brandPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+}
+
+.gameTitle {
+  margin: 0;
+  font-size: clamp(1.9rem, 5.2vw, 3.4rem);
+  line-height: 1.04;
+  font-weight: 900;
+  color: #fffdf6;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--ink);
+}
+
+.introSubtitle {
+  margin: 0;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 800;
+  color: var(--ink);
+  background: rgba(255, 250, 236, 0.88);
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.introMascot {
+  width: clamp(104px, 20vw, 178px);
+  height: clamp(104px, 20vw, 178px);
+  flex-shrink: 0;
+}
+
+.savedSummary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 250, 236, 0.94);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.2);
+}
+
+.savedRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.savedStar {
+  width: 22px;
+  height: 22px;
+  opacity: 0.35;
+}
+
+.savedStarDone {
+  opacity: 1;
+}
+
+.savedText {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  min-height: 54px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 3.5px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-weight: 900;
+  box-shadow: 0 5px 0 var(--ink);
+  touch-action: manipulation;
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, #ff7b5d 0%, #e04738 100%);
+  color: #fffdf6;
+}
+
+.secondaryBtn {
+  background: linear-gradient(180deg, #fffdf6 0%, #fbe9c2 100%);
+  color: var(--ink);
+}
+
+.tealBtn {
+  background: linear-gradient(180deg, #4cc7ad 0%, #24927c 100%);
+  color: #fffdf6;
+}
+
+.btnIconWrap {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnIconWrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.introPreview {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 1.8vw, 18px);
+  width: 100%;
+  padding: 6px 12px 0;
+  background: rgba(255, 250, 236, 0.34);
+  border-radius: 26px;
+}
+
+.previewAnimal {
+  width: clamp(50px, 13vw, 94px);
+  height: clamp(50px, 13vw, 94px);
+}
+
+/* ---------- AREA BERMAIN ---------- */
+.playStage {
+  width: 100%;
+  max-width: 1040px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.4vh, 14px);
+}
+
+.guideRow {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  flex-shrink: 0;
+}
+
+.guideMascot {
+  width: clamp(64px, 12vw, 96px);
+  height: clamp(64px, 12vw, 96px);
+  flex-shrink: 0;
+}
+
+.bubbleCard {
+  flex: 1;
+  min-width: 0;
+  max-width: 580px;
+  background: rgba(255, 253, 246, 0.96);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 9px 14px;
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.bubbleSuccess {
+  background: #e4fbed;
+  border-color: #1f7d63;
+}
+
+.bubbleHint {
+  background: #fff3d4;
+  border-color: #b86f18;
+}
+
+.bubblePulse {
+  box-shadow: 0 0 0 5px rgba(255, 209, 71, 0.72), 0 5px 0 rgba(74, 44, 29, 0.22);
+}
+
+.bubbleTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bubbleMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bubbleText {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.3vw, 1.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.roundPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffefc2;
+  border: 2px solid var(--ink);
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.nextPill {
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #43c48f 0%, #249469 100%);
+  border: 3px solid var(--ink);
+  color: #fffdf6;
+  font-weight: 900;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* ---------- ZONA KEGIATAN ---------- */
+.activityZone {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.8vh, 18px);
+}
+
+/* Grid Kenalan */
+.meetGrid {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 18px);
+}
+
+.animalCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: clamp(8px, 1.8vw, 14px);
+  min-height: clamp(118px, 22vh, 196px);
+  border-radius: 26px;
+  background: rgba(255, 252, 244, 0.92);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.25);
+  touch-action: manipulation;
+}
+
+.animalCardMet {
+  background: #e9fbf0;
+  border-color: #218569;
+}
+
+.animalCardSelected {
+  background: #fff4c2;
+  border-color: #d97a0d;
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.8), 0 6px 0 rgba(74, 44, 29, 0.25);
+}
+
+.animalCardGuided {
+  box-shadow: 0 0 0 5px rgba(255, 209, 71, 0.92), 0 6px 0 rgba(74, 44, 29, 0.25);
+}
+
+.animalArtBox {
+  width: clamp(68px, 15vw, 126px);
+  height: clamp(68px, 15vw, 126px);
+}
+
+.cardLabel {
+  font-size: clamp(0.88rem, 2.2vw, 1.12rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.soundTag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #ffe69a;
+  border: 2px solid var(--ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.checkCorner {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Tebak Suara */
+.guessHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.soundTriggerBtn {
+  min-height: 54px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe066 0%, #f5b62c 100%);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+  font-weight: 900;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+
+.soundTriggerMuted {
+  background: linear-gradient(180deg, #fffdf6 0%, #fbe8bc 100%);
+}
+
+.guessExampleCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px 6px 10px;
+  border-radius: 24px;
+  background: rgba(255, 253, 246, 0.96);
+  border: 3.5px solid #d98218;
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.45), 0 5px 0 rgba(74, 44, 29, 0.22);
+}
+
+.guessExampleSolved {
+  background: #e9fbf0;
+  border-color: #218569;
+  box-shadow: 0 0 0 4px rgba(67, 196, 143, 0.35), 0 5px 0 rgba(74, 44, 29, 0.22);
+}
+
+.guessExampleArt {
+  width: clamp(64px, 14vw, 96px);
+  height: clamp(64px, 14vw, 96px);
+  flex-shrink: 0;
+}
+
+.guessExampleMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.guessExampleTag {
+  font-size: clamp(0.95rem, 2.4vw, 1.18rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.guessGrid {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.guessGrid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Beri Makan / Keluarga / Tidur */
+.splitStage {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 18px);
+}
+
+.targetRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: clamp(8px, 1.8vw, 16px);
+  justify-items: center;
+}
+
+.targetRow4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.targetRow3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.targetRow2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 520px;
+}
+
+.dropCard {
+  position: relative;
+  width: 100%;
+  max-width: 210px;
+  min-height: clamp(108px, 20vh, 168px);
+  padding: 8px;
+  border-radius: 24px;
+  background: rgba(255, 252, 244, 0.92);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  touch-action: manipulation;
+}
+
+.dropCardHover {
+  background: #fff3bd;
+  border-color: #d97a0d;
+  transform: scale(1.04);
+  box-shadow: 0 0 0 5px rgba(255, 209, 71, 0.85), 0 6px 0 rgba(74, 44, 29, 0.24);
+}
+
+.dropCardDone {
+  background: #e6faee;
+  border-color: #218569;
+}
+
+.needBubble {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fffdf6;
+  border: 2.5px solid var(--ink);
+  padding: 4px;
+  box-shadow: 0 2px 0 rgba(74, 44, 29, 0.22);
+}
+
+.sleepBadge {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  background: #2f437f;
+  color: #fff2b2;
+  border-radius: 999px;
+  padding: 2px 8px;
+  border: 2px solid #fff2b2;
+}
+
+.tray {
+  width: 100%;
+  max-width: 720px;
+  padding: 10px 12px;
+  border-radius: 26px;
+  background: rgba(235, 198, 138, 0.9);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+}
+
+.dragCard {
+  position: relative;
+  flex: 1;
+  max-width: 148px;
+  min-width: 68px;
+  min-height: clamp(78px, 14vh, 112px);
+  padding: 6px;
+  border-radius: 20px;
+  background: #fffdf7;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.dragCard:active {
+  cursor: grabbing;
+}
+
+.dragCardSelected {
+  background: #fff1b8;
+  border-color: #d97a0d;
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.85), 0 4px 0 rgba(74, 44, 29, 0.24);
+}
+
+.dragCardDone {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.dragIconBox {
+  width: clamp(46px, 9vw, 66px);
+  height: clamp(46px, 9vw, 66px);
+  pointer-events: none;
+}
+
+.dragGhost {
+  position: fixed;
+  z-index: 120;
+  width: 82px;
+  height: 82px;
+  transform: translate(-50%, -50%) scale(1.12);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(74, 44, 29, 0.32));
+}
+
+.targetArtBox {
+  width: clamp(58px, 12vw, 96px);
+  height: clamp(58px, 12vw, 96px);
+  pointer-events: none;
+}
+
+.smallMeta {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+  line-height: 1.1;
+}
+
+/* ---------- SELESAI & EKSPLORASI ---------- */
+.completeStage {
+  width: 100%;
+  max-width: 860px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vh, 20px);
+  text-align: center;
+}
+
+.completeTitle {
+  margin: 0;
+  font-size: clamp(1.8rem, 4.8vw, 3rem);
+  font-weight: 900;
+  color: #fff6c2;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--ink);
+}
+
+.completeSub {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.4vw, 1.18rem);
+  font-weight: 800;
+  color: #fffdf6;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.completeStars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.94);
+  border: 3px solid var(--ink);
+}
+
+.completeStarIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.completeAnimals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: 680px;
+  padding: 10px;
+  border-radius: 26px;
+  background: rgba(255, 248, 224, 0.18);
+  border: 2.5px solid rgba(255, 242, 180, 0.45);
+}
+
+.sleepMini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sleepMiniBox {
+  width: clamp(46px, 11vw, 84px);
+  height: clamp(46px, 11vw, 84px);
+}
+
+/* Eksplorasi Bebas */
+.timeSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+}
+
+.timeBtn {
+  min-height: 44px;
+  min-width: 48px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+  border: 2.5px solid transparent;
+}
+
+.timeBtnActive {
+  background: var(--gold);
+  border-color: var(--ink);
+}
+
+.timeIconBox {
+  width: 22px;
+  height: 22px;
+}
+
+.exploreGrid {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 16px);
+}
+
+/* ---------- TRANSISI & PARTIKEL ---------- */
+.transitionOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(45, 72, 112, 0.28);
+  pointer-events: none;
+}
+
+.transitionCard {
+  padding: 18px 28px;
+  border-radius: 30px;
+  background: #fffaf0;
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.transitionIcon {
+  width: 52px;
+  height: 52px;
+}
+
+.transitionTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 3.6vw, 1.85rem);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.sparkle {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ---------- RESPONSIF HP KECIL ---------- */
+@media (max-width: 480px) {
+  .screen {
+    padding-top: calc(var(--hud-top) + 52px);
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .progressBar {
+    gap: 3px;
+    padding: 4px 6px;
+  }
+
+  .progressDot {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+  }
+
+  .guideRow {
+    gap: 6px;
+  }
+
+  .guideMascot {
+    width: 54px;
+    height: 54px;
+  }
+
+  .bubbleCard {
+    padding: 7px 10px;
+    border-radius: 20px;
+    gap: 6px;
+  }
+
+  .bubbleTextWrap {
+    flex: 1 1 150px;
+  }
+
+  .bubbleMeta {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nextPill {
+    min-height: 44px;
+    padding: 4px 12px;
+    font-size: 0.88rem;
+    margin-left: auto;
+  }
+
+  .guessHeader {
+    gap: 6px;
+  }
+
+  .guessExampleCard {
+    padding: 4px 12px 4px 8px;
+    gap: 8px;
+    border-radius: 18px;
+  }
+
+  .guessExampleArt {
+    width: 56px;
+    height: 56px;
+  }
+
+  .soundTriggerBtn {
+    min-height: 46px;
+    padding: 6px 16px;
+    font-size: 0.92rem;
+  }
+
+  .needBubble {
+    width: 34px;
+    height: 34px;
+    top: 4px;
+    right: 4px;
+    padding: 3px;
+  }
+
+  .introHero {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .introMascot {
+    width: 96px;
+    height: 96px;
+  }
+
+  .guessGrid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .targetRow4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .completeAnimals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .timeBtnText {
+    display: none;
+  }
+
+  .timeBtn {
+    min-width: 44px;
+    padding: 4px;
+    justify-content: center;
+  }
+
+  .meetGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .animalCard {
+    min-height: 112px;
+    padding: 6px;
+    border-radius: 20px;
+  }
+
+  .animalArtBox {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+@media (max-width: 360px) {
+  .playStage {
+    gap: 6px;
+  }
+
+  .guideMascot {
+    width: 46px;
+    height: 46px;
+  }
+
+  .bubbleText {
+    font-size: 0.88rem;
+  }
+
+  .meetGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guessExampleArt {
+    width: 48px;
+    height: 48px;
+  }
+
+  .guessGrid .animalCard {
+    min-height: 98px;
+    padding: 5px;
+  }
+
+  .guessGrid .animalArtBox {
+    width: 52px;
+    height: 52px;
+  }
+
+  .timeSwitch {
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .exploreGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .exploreGrid .animalCard {
+    min-height: 0;
+    padding: 5px 6px;
+    gap: 2px;
+    border-radius: 18px;
+    border-width: 3px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .exploreGrid .animalArtBox {
+    width: 48px;
+    height: 48px;
+  }
+
+  .exploreGrid .cardLabel {
+    font-size: 0.84rem;
+    line-height: 1.05;
+  }
+
+  .exploreGrid .soundTag {
+    font-size: 0.68rem;
+    padding: 1px 7px;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    min-height: 46px;
+    padding: 7px 14px;
+    font-size: 0.94rem;
+  }
+}
+
+/* ---------- RESPONSIF LANSKAP HP ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .screen {
+    padding-top: calc(var(--hud-top) + 46px);
+    padding-bottom: 6px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .app[data-screen='intro'] .screen,
+  .app[data-screen='complete'] .screen {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .progressBar {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+
+  .progressDot {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+  }
+
+  .introStage {
+    gap: 6px;
+  }
+
+  .introHero {
+    gap: 14px;
+  }
+
+  .introTitleGroup {
+    gap: 4px;
+  }
+
+  .brandPill {
+    padding: 2px 10px;
+    font-size: 0.72rem;
+  }
+
+  .gameTitle {
+    font-size: 1.8rem;
+    text-shadow: 0 3px 0 var(--ink);
+  }
+
+  .introSubtitle {
+    padding: 2px 10px;
+    font-size: 0.78rem;
+  }
+
+  .savedSummary {
+    flex-direction: row;
+    gap: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border-width: 2.5px;
+  }
+
+  .savedStar {
+    width: 18px;
+    height: 18px;
+  }
+
+  .savedText {
+    font-size: 0.78rem;
+  }
+
+  .introActions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    border-width: 3px;
+    box-shadow: 0 4px 0 var(--ink);
+    white-space: nowrap;
+  }
+
+  .btnIconWrap {
+    width: 20px;
+    height: 20px;
+  }
+
+  .introMascot {
+    width: 82px;
+    height: 82px;
+  }
+
+  .introPreview {
+    padding: 4px 10px;
+    max-width: 520px;
+    border-radius: 18px;
+  }
+
+  .previewAnimal {
+    width: 44px;
+    height: 44px;
+  }
+
+  .playStage {
+    gap: 6px;
+  }
+
+  .guideRow {
+    gap: 8px;
+  }
+
+  .guideMascot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bubbleCard {
+    flex-wrap: nowrap;
+    padding: 4px 8px 4px 12px;
+    border-radius: 18px;
+    gap: 8px;
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .bubbleTextWrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bubbleMeta {
+    font-size: 0.66rem;
+  }
+
+  .roundPill {
+    padding: 1px 6px;
+    font-size: 0.64rem;
+  }
+
+  .bubbleText {
+    font-size: 0.84rem;
+    line-height: 1.15;
+  }
+
+  .nextPill {
+    min-height: 44px;
+    padding: 4px 12px;
+    font-size: 0.86rem;
+    margin-left: 0;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .activityZone {
+    gap: 6px;
+  }
+
+  .guessHeader {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .guessExampleCard {
+    padding: 4px 12px 4px 8px;
+    gap: 8px;
+    border-radius: 18px;
+    border-width: 3px;
+    box-shadow: 0 0 0 3px rgba(255, 209, 71, 0.4), 0 3px 0 rgba(74, 44, 29, 0.22);
+  }
+
+  .guessExampleArt {
+    width: 52px;
+    height: 52px;
+  }
+
+  .guessExampleTag {
+    font-size: 0.84rem;
+  }
+
+  .guessGrid {
+    gap: 8px;
+    max-width: 760px;
+  }
+
+  .guessGrid .animalCard {
+    min-height: 82px;
+    padding: 4px 6px;
+    border-radius: 18px;
+    border-width: 3px;
+    gap: 2px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .guessGrid .animalArtBox {
+    width: 50px;
+    height: 50px;
+  }
+
+  .animalCard {
+    min-height: 92px;
+    padding: 5px;
+    border-radius: 18px;
+    border-width: 3px;
+    gap: 2px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .animalArtBox {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cardLabel {
+    font-size: 0.8rem;
+    line-height: 1.05;
+  }
+
+  .soundTag {
+    font-size: 0.66rem;
+    padding: 1px 6px;
+  }
+
+  .splitStage {
+    gap: 7px;
+  }
+
+  .targetRow {
+    gap: 8px;
+  }
+
+  .dropCard {
+    min-height: 82px;
+    padding: 4px 6px;
+    border-radius: 18px;
+    border-width: 3px;
+    gap: 2px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.24);
+  }
+
+  .needBubble {
+    width: 30px;
+    height: 30px;
+    top: 3px;
+    right: 3px;
+    padding: 2px;
+    border-width: 2px;
+  }
+
+  .checkCorner {
+    width: 20px;
+    height: 20px;
+    top: 4px;
+    right: 4px;
+  }
+
+  .targetArtBox {
+    width: 44px;
+    height: 44px;
+  }
+
+  .smallMeta {
+    font-size: 0.68rem;
+    line-height: 1.05;
+  }
+
+  .tray {
+    padding: 5px 8px;
+    border-radius: 18px;
+    border-width: 3px;
+    gap: 8px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.28);
+  }
+
+  .dragCard {
+    min-height: 60px;
+    padding: 3px 5px;
+    border-radius: 14px;
+    border-width: 2.5px;
+    gap: 1px;
+    box-shadow: 0 3px 0 rgba(74, 44, 29, 0.24);
+  }
+
+  .dragIconBox {
+    width: 36px;
+    height: 36px;
+  }
+
+  .completeStage {
+    gap: 8px;
+  }
+
+  .completeStars {
+    padding: 4px 12px;
+    gap: 6px;
+  }
+
+  .completeStarIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .completeTitle {
+    font-size: 1.5rem;
+    line-height: 1.05;
+    text-shadow: 0 3px 0 var(--ink);
+  }
+
+  .completeSub {
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .completeAnimals {
+    padding: 5px 10px;
+    max-width: 520px;
+    border-radius: 18px;
+  }
+
+  .sleepMiniBox {
+    width: 44px;
+    height: 44px;
+  }
+
+  .exploreGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .exploreGrid .animalCard {
+    min-height: 86px;
+    padding: 4px 3px;
+  }
+
+  .exploreGrid .animalArtBox {
+    width: 44px;
+    height: 44px;
+  }
+
+  .exploreGrid .cardLabel {
+    font-size: 0.74rem;
+  }
+
+  .exploreGrid .soundTag {
+    font-size: 0.62rem;
+    padding: 1px 5px;
+  }
+
+  .timeSwitch {
+    padding: 3px 8px;
+  }
+
+  .timeBtn {
+    min-height: 44px;
+    padding: 3px 8px;
+    font-size: 0.78rem;
+  }
+
+  .meetGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .targetRow4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .guessGrid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .soundTriggerBtn {
+    min-height: 44px;
+    padding: 5px 14px;
+    font-size: 0.86rem;
+    border-width: 3px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+}
