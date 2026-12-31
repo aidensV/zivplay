@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'pwa-icon.svg'],
       manifest: {
-        name: 'ZivPlay — Pasar Ceria & Peternakan Zivi',
+        name: 'ZivPlay — 9 Permainan Ramah Anak Bersama Zivi',
         short_name: 'ZivPlay',
-        description: 'Kumpulan permainan ramah anak usia 4 tahun bersama Zivi si kelinci: Pasar Ceria dan Peternakan Zivi.',
+        description: 'Kumpulan 9 permainan luring ramah anak usia 4 tahun bersama Zivi si kelinci: Pasar Ceria, Peternakan Zivi, Kereta Zivi, Dapur Zivi, Laut Zivi, Bengkel Zivi, Kebun Bunga Zivi, Angkasa Zivi, dan Studio Lukis Zivi.',
         lang: 'id',
         start_url: '/',
         scope: '/',

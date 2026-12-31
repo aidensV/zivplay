@@ -1,0 +1,1664 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding:
+    calc(var(--hud-top) + 60px)
+    max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.fullPane {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- HUD STAGE PILL ---------- */
+.stageProgressPill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 251, 242, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.28);
+  max-width: min(460px, 60vw);
+}
+
+.stageBadgeName {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stageDotsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stageChip {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f0e4cd;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.stageChip svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stageChipDone {
+  background: #b6ebc4;
+  opacity: 1;
+}
+
+.stageChipActive {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #fffdf6;
+}
+
+/* ---------- SHARED BUTTONS ---------- */
+.primaryBtn,
+.secondaryBtn,
+.serveBtn {
+  min-height: 46px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+  font-size: 0.98rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 4px 0 var(--ink);
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, #ff8f5c 0%, #e45b3e 100%);
+  color: #fffdf6;
+}
+
+.secondaryBtn {
+  background: linear-gradient(180deg, #fffdf6 0%, #f5e5c4 100%);
+  color: var(--ink);
+}
+
+.secondaryBtn:disabled {
+  opacity: 0.45;
+  box-shadow: 0 2px 0 rgba(74, 44, 29, 0.35);
+}
+
+.serveBtnReady {
+  background: linear-gradient(180deg, #49cf9d 0%, #24956d 100%);
+  color: #fffdf6;
+  animation: serveGlow 1.45s ease-in-out infinite;
+}
+
+@keyframes serveGlow {
+  0%, 100% {
+    box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(73, 207, 157, 0.55);
+  }
+  50% {
+    box-shadow: 0 4px 0 var(--ink), 0 0 0 8px rgba(73, 207, 157, 0);
+  }
+}
+
+.serveBtnWait {
+  background: #e5d8c2;
+  color: var(--ink-soft);
+  opacity: 0.72;
+  box-shadow: 0 2px 0 rgba(74, 44, 29, 0.35);
+}
+
+.btnInlineIcon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.btnInlineIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tinyIcon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.tinyIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- INTRO SCREEN ---------- */
+.introSection,
+.celebrateSection {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.introCard,
+.celebrateCard {
+  width: 100%;
+  max-width: 780px;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 32px;
+  background: rgba(255, 250, 239, 0.94);
+  border: 4px solid var(--ink);
+  box-shadow: 0 10px 0 var(--ink), 0 18px 34px rgba(74, 44, 29, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.celebrateCard {
+  flex-direction: column;
+  text-align: center;
+  gap: 10px;
+  max-width: 620px;
+}
+
+.introLeft {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.introChefWrap {
+  position: relative;
+  width: clamp(130px, 22vw, 198px);
+  height: clamp(130px, 22vw, 198px);
+}
+
+.chefHatOverlay {
+  position: absolute;
+  top: -11%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 40%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.introRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.introBadge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.introTitle,
+.celebrateTitle {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.8vw, 3rem);
+  font-weight: 900;
+  line-height: 1.04;
+  color: #e45b3e;
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--ink);
+}
+
+.celebrateTitle {
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+}
+
+.introSub {
+  margin: 0;
+  font-size: clamp(0.92rem, 2vw, 1.06rem);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.resumePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e4faf0;
+  border: 2.5px solid #24956d;
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- RECIPES & BOOK GRIDS ---------- */
+.recipesSection,
+.bookSection {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.bookHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: rgba(255, 250, 239, 0.94);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.25);
+}
+
+.bookTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bookHeaderIcon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.bookHeaderIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bookTitle {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.bookSub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.headerBtnGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recipesGrid,
+.bookGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.recipeCard,
+.bookCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 22px;
+  background: #fffaf0;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.3);
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.recipeCardDone,
+.bookCardSaved {
+  background: linear-gradient(180deg, #f3fff5 0%, #dcf7e2 100%);
+}
+
+.recipeCardCurrent {
+  background: linear-gradient(180deg, #fff9e3 0%, #ffeaad 100%);
+}
+
+.recipeCardLocked {
+  opacity: 0.72;
+  background: #efe6d6;
+}
+
+.bookCardEmpty {
+  background: #f5ede0;
+}
+
+.recipePlateMini,
+.bookPlateWrap {
+  position: relative;
+  width: min(104px, 24vw);
+  aspect-ratio: 1 / 1;
+}
+
+.bookSilhouette {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(0.45) opacity(0.68);
+}
+
+.bookLockBadge,
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 250, 239, 0.9);
+  border: 2.5px solid var(--ink);
+  padding: 5px;
+}
+
+.recipeOrderPill,
+.bookCardOrder {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.doneCheckBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+}
+
+.recipeCardName,
+.bookCardName {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.bookCardMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.bookSavedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff5cc;
+  border: 2px solid var(--ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.bookTodoTag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+/* ---------- BOOK DETAIL MODAL ---------- */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(74, 44, 29, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.bookModal {
+  width: 100%;
+  max-width: 440px;
+  padding: 18px;
+  border-radius: 28px;
+  background: #fffaf0;
+  border: 4px solid var(--ink);
+  box-shadow: 0 10px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.modalZivi {
+  width: 72px;
+  height: 72px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.modalCaption {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.modalPlate {
+  width: min(210px, 52vw);
+  margin: 4px 0;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- PLAY SECTION ---------- */
+.playSection {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.guideBar {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 22px;
+  background: rgba(255, 251, 242, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.22);
+}
+
+.guideZivi {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.guideSpeech {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.stageTagPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #fffdf6;
+  font-size: 0.7rem;
+  font-weight: 900;
+  border: 2px solid var(--ink);
+}
+
+.guideText {
+  font-size: clamp(0.84rem, 2vw, 1rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.stepProgressMini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.miniStarDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #eadbc2;
+  border: 2px solid var(--ink);
+}
+
+.miniStarFilled {
+  background: #ffd147;
+  transform: scale(1.1);
+}
+
+.stageBurst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 6px #ffd147;
+  animation: stageFlash 0.45s ease-out forwards;
+  z-index: 30;
+}
+
+@keyframes stageFlash {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
+}
+
+/* ---------- TWO-COLUMN STAGE LAYOUT ---------- */
+.stageLayout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.stageHeroCol,
+.stageChoiceCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+/* ---------- PICK STAGE ---------- */
+.targetBubble {
+  width: 100%;
+  max-width: 280px;
+  padding: 12px 16px;
+  border-radius: 28px;
+  background: #fffdf8;
+  border: 4px solid var(--ink);
+  box-shadow: 0 7px 0 rgba(74, 44, 29, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bubbleLabel {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.targetArtWrap {
+  width: clamp(92px, 16vw, 134px);
+  height: clamp(92px, 16vw, 134px);
+}
+
+.targetName {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.basketCard {
+  width: 100%;
+  max-width: 340px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #eac088 0%, #c98a4d 100%);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.3);
+}
+
+.basketItems {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.basketSlot {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 248, 232, 0.55);
+  border: 2px dashed rgba(74, 44, 29, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+}
+
+.basketSlotFilled {
+  background: #fffdf6;
+  border: 2.5px solid var(--ink);
+}
+
+.slotDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(74, 44, 29, 0.25);
+}
+
+.shelfGrid {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 26px;
+  background: rgba(255, 248, 235, 0.92);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.22);
+}
+
+.ingredientTile {
+  position: relative;
+  min-height: 76px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: manipulation;
+}
+
+.tileArt {
+  width: clamp(46px, 8vw, 64px);
+  height: clamp(46px, 8vw, 64px);
+}
+
+.tileLabel {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.tilePicked {
+  background: #e3f9e7;
+  opacity: 0.78;
+}
+
+.pickedBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+}
+
+.hintPulse {
+  border-color: #f09e14 !important;
+  box-shadow: 0 0 0 4px #ffe066, 0 5px 0 var(--ink) !important;
+  background: #fffbe0 !important;
+}
+
+/* ---------- PREP STAGE (CUTTING BOARD) ---------- */
+.cuttingBoardBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+  touch-action: none;
+}
+
+.boardWood {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ecc083 0%, #d49655 100%);
+  border: 4.5px solid var(--ink);
+  box-shadow: 0 9px 0 #8b5425, 0 14px 24px rgba(74, 44, 29, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.boardHandle {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 54px;
+  border-radius: 999px;
+  background: #8b5425;
+  opacity: 0.55;
+}
+
+.boardIngredient {
+  position: relative;
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boardIngInner {
+  width: 100%;
+  height: 100%;
+}
+
+.cutGuideLine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cutDash {
+  width: 4px;
+  height: 86%;
+  border-left: 4px dashed rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 0 2px var(--ink));
+}
+
+.knifeOverlay {
+  position: absolute;
+  top: 2%;
+  right: -18%;
+  width: 72%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.boardHintPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fffdf6;
+  border: 3px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.24);
+}
+
+.cutCountDots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.cutDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5d5bc;
+  border: 2px solid var(--ink);
+}
+
+.cutDotDone {
+  background: #36b57e;
+}
+
+.prepQueueCard,
+.decorateTrayCard {
+  width: 100%;
+  max-width: 460px;
+  padding: 14px;
+  border-radius: 26px;
+  background: rgba(255, 250, 239, 0.94);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.queueTitle {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-align: center;
+}
+
+.prepTrayGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.prepTraySlot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 82px;
+  width: 100%;
+  border-radius: 16px;
+  background: #fffdf8;
+  border: 2.5px solid rgba(74, 44, 29, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.prepTrayActive {
+  border: 3.5px solid #f09e14;
+  background: #fff9db;
+  box-shadow: 0 0 0 3px #ffe066;
+}
+
+.prepTrayDone {
+  border: 3px solid #2b9d6c;
+  background: #e4f9ea;
+}
+
+.prepTrayArt {
+  width: 100%;
+  height: 100%;
+  max-width: 60px;
+  max-height: 60px;
+}
+
+/* ---------- MIX STAGE ---------- */
+.bowlTapBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.bowlSvg {
+  width: clamp(190px, 34vw, 290px);
+  height: clamp(190px, 34vw, 290px);
+  filter: drop-shadow(0 10px 14px rgba(74, 44, 29, 0.24));
+}
+
+/* ---------- COOK STAGE ---------- */
+.cookStageFrame {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 28px;
+  background: #fffdf8;
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 rgba(74, 44, 29, 0.26);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cookStatusBanner {
+  padding: 7px 12px;
+  border-bottom: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.cookBannerIcon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+}
+
+.cookVisualWrap {
+  position: relative;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cookSteamTop {
+  position: absolute;
+  top: 4px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cookDishWrap {
+  width: clamp(150px, 24vw, 200px);
+}
+
+.apparatusBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f5ebd8;
+  border: 2.5px solid var(--ink);
+}
+
+.apparatusIcon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+
+.apparatusIconLit {
+  opacity: 1;
+  filter: none;
+}
+
+.cookControlRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cookLevelBtn {
+  min-height: 92px;
+  padding: 10px 6px;
+  border-radius: 20px;
+  background: #fffdf8;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  touch-action: manipulation;
+}
+
+.cookLevelHot {
+  background: #fff3e3;
+}
+
+.levelIconsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.levelMiniIcon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+}
+
+.levelCaption {
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.cookStepDots {
+  display: flex;
+  gap: 6px;
+}
+
+.cookDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #eadbc2;
+  border: 2px solid var(--ink);
+}
+
+.cookDotDone {
+  background: #36b57e;
+}
+
+.cookDotActive {
+  background: #ffd147;
+  transform: scale(1.2);
+}
+
+/* ---------- DECORATE STAGE ---------- */
+.decoratePlateBtn {
+  position: relative;
+  width: clamp(220px, 34vw, 310px);
+  aspect-ratio: 1 / 1;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.plateCounterBadge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff9e3;
+  border: 3px solid var(--ink);
+  font-size: 0.84rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+  pointer-events: none;
+}
+
+.trayHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toppingGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.toppingTile {
+  aspect-ratio: 1 / 1;
+  min-height: 52px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #fffdf8;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.toppingTileActive {
+  border-color: #d462b3;
+  background: #fff0fa;
+  box-shadow: 0 0 0 3px #f8a8e0, 0 4px 0 var(--ink);
+  transform: scale(1.04);
+}
+
+.toppingArtWrap {
+  width: 100%;
+  height: 100%;
+  max-width: 48px;
+  max-height: 48px;
+}
+
+.decorateActionRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- CELEBRATE & FINALE ---------- */
+.celebrateZivi {
+  width: 82px;
+  height: 82px;
+}
+
+.celebrateZiviLarge {
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+.chefHatOverlayLarge {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52%;
+  height: 48%;
+  z-index: 2;
+}
+
+.celebratePlate {
+  width: clamp(160px, 28vw, 224px);
+}
+
+.finaleMiniGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.finaleMiniDish {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* ---------- HP POTRET (375x667) ---------- */
+@media (max-width: 620px) {
+  .viewport {
+    padding-top: calc(var(--hud-top) + 52px);
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .stageProgressPill {
+    padding: 3px 8px;
+    gap: 4px;
+    border-width: 2.5px;
+  }
+
+  .stageBadgeName {
+    display: none;
+  }
+
+  .stageChip {
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+  }
+
+  .introCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 14px;
+    gap: 10px;
+  }
+
+  .introRight {
+    align-items: center;
+  }
+
+  .introChefWrap {
+    width: 118px;
+    height: 118px;
+  }
+
+  .recipesGrid,
+  .bookGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .recipeCard,
+  .bookCard {
+    padding: 7px 5px;
+    border-radius: 18px;
+    border-width: 3px;
+  }
+
+  .recipePlateMini,
+  .bookPlateWrap {
+    width: 78px;
+  }
+
+  .bookHeader {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+
+  .headerBtnGroup .secondaryBtn {
+    min-height: 40px;
+    padding: 5px 12px;
+    font-size: 0.84rem;
+  }
+
+  .guideBar {
+    padding: 5px 8px;
+    gap: 7px;
+  }
+
+  .guideZivi {
+    width: 38px;
+    height: 38px;
+  }
+
+  .guideText {
+    font-size: 0.8rem;
+  }
+
+  .stepProgressMini {
+    display: none;
+  }
+
+  .stageLayout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .targetBubble {
+    flex-direction: row;
+    max-width: none;
+    padding: 8px 12px;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .bubbleLabel {
+    display: none;
+  }
+
+  .targetArtWrap {
+    width: 68px;
+    height: 68px;
+  }
+
+  .basketSlot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .shelfGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .ingredientTile {
+    min-height: 66px;
+    padding: 4px;
+  }
+
+  .tileArt {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tileLabel {
+    font-size: 0.68rem;
+  }
+
+  .boardWood {
+    max-width: 280px;
+  }
+
+  .prepTrayGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .prepTraySlot {
+    padding: 3px;
+    border-radius: 10px;
+  }
+
+  .bowlSvg {
+    width: 205px;
+    height: 205px;
+  }
+
+  .cookStageFrame {
+    max-width: 250px;
+  }
+
+  .cookDishWrap {
+    width: 132px;
+  }
+
+  .cookLevelBtn {
+    min-height: 76px;
+  }
+
+  .decoratePlateBtn {
+    width: 215px;
+  }
+
+  .decorateTrayCard {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .toppingGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .toppingTile {
+    min-height: 46px;
+    padding: 4px;
+  }
+
+  .finaleMiniGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- HP LANSKAP (568x320 & 667x375) ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .viewport {
+    padding-top: calc(var(--hud-top) + 46px);
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .stageProgressPill {
+    padding: 2px 8px;
+    gap: 6px;
+    border-width: 2.5px;
+  }
+
+  .stageBadgeName {
+    font-size: 0.78rem;
+  }
+
+  .stageChip {
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+  }
+
+  .introCard {
+    padding: 12px 18px;
+    gap: 18px;
+    border-radius: 24px;
+  }
+
+  .introChefWrap {
+    width: 104px;
+    height: 104px;
+  }
+
+  .introTitle {
+    font-size: 1.75rem;
+  }
+
+  .introSub {
+    font-size: 0.84rem;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .serveBtn {
+    min-height: 38px;
+    padding: 5px 14px;
+    font-size: 0.84rem;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .guideBar {
+    display: none;
+  }
+
+  .playSection {
+    gap: 4px;
+  }
+
+  .stageLayout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 10px;
+    align-items: center;
+  }
+
+  .targetBubble {
+    flex-direction: row;
+    padding: 6px 10px;
+    gap: 8px;
+    max-width: 240px;
+  }
+
+  .bubbleLabel {
+    display: none;
+  }
+
+  .targetArtWrap {
+    width: 58px;
+    height: 58px;
+  }
+
+  .targetName {
+    font-size: 0.95rem;
+  }
+
+  .basketCard {
+    padding: 5px 8px;
+  }
+
+  .basketSlot {
+    width: 28px;
+    height: 28px;
+  }
+
+  .shelfGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .ingredientTile {
+    min-height: 56px;
+    padding: 3px;
+    border-width: 2.5px;
+  }
+
+  .tileArt {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tileLabel {
+    display: none;
+  }
+
+  .boardWood {
+    max-width: 210px;
+  }
+
+  .boardHintPill {
+    font-size: 0.74rem;
+    padding: 3px 10px;
+  }
+
+  .prepQueueCard,
+  .decorateTrayCard {
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 20px;
+  }
+
+  .queueTitle {
+    font-size: 0.82rem;
+  }
+
+  .prepTrayGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .prepTraySlot {
+    max-height: 52px;
+    padding: 3px;
+  }
+
+  .bowlSvg {
+    width: 170px;
+    height: 170px;
+  }
+
+  .cookStageFrame {
+    max-width: 210px;
+  }
+
+  .cookStatusBanner {
+    padding: 4px 8px;
+    font-size: 0.76rem;
+  }
+
+  .cookVisualWrap {
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .cookDishWrap {
+    width: 112px;
+  }
+
+  .cookLevelBtn {
+    min-height: 64px;
+    padding: 6px 4px;
+  }
+
+  .levelMiniIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .levelCaption {
+    font-size: 0.74rem;
+  }
+
+  .decoratePlateBtn {
+    width: 188px;
+  }
+
+  .toppingGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .toppingTile {
+    min-height: 44px;
+    padding: 3px;
+    border-width: 2.5px;
+  }
+
+  .recipesGrid,
+  .bookGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .recipePlateMini,
+  .bookPlateWrap {
+    width: 58px;
+  }
+
+  .recipeCardName,
+  .bookCardName {
+    font-size: 0.72rem;
+  }
+
+  .celebrateCard {
+    padding: 10px 16px;
+    gap: 4px;
+  }
+
+  .celebrateZivi {
+    width: 48px;
+    height: 48px;
+  }
+
+  .celebratePlate {
+    width: 112px;
+  }
+
+  .celebrateTitle {
+    font-size: 1.35rem;
+  }
+
+  .finaleMiniGrid {
+    max-width: 340px;
+  }
+}

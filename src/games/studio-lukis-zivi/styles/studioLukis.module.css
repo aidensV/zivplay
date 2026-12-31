@@ -1,0 +1,945 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding:
+    calc(var(--hud-top) + 58px)
+    max(12px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.fullPane {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- HUD PILL ---------- */
+.stageProgressPill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.96);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+  max-width: min(460px, 58vw);
+}
+
+.stageBadgeName {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stageDotsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stageChip {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f0e4cd;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.stageChip svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stageChipDone {
+  background: #b6ebc4;
+  opacity: 1;
+}
+
+.stageChipActive {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ---------- BUTTONS ---------- */
+.primaryBtn,
+.secondaryBtn,
+.actionPrimaryBtn {
+  min-height: 46px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 var(--ink);
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, #ff8f65 0%, #e45b3e 100%);
+  color: #fffdf6;
+}
+
+.secondaryBtn {
+  background: linear-gradient(180deg, #fffdf6 0%, #f5e5c4 100%);
+  color: var(--ink);
+}
+
+.secondaryBtn:disabled {
+  opacity: 0.45;
+}
+
+.actionPrimaryBtn {
+  background: linear-gradient(180deg, #49cf9d 0%, #24956d 100%);
+  color: #fffdf6;
+}
+
+.actionWait {
+  background: #e5d8c2;
+  color: var(--ink-soft);
+  opacity: 0.78;
+}
+
+.actionReadyGlow {
+  animation: pulseReady 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseReady {
+  0%, 100% { box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(73, 207, 157, 0.55); }
+  50% { box-shadow: 0 4px 0 var(--ink), 0 0 0 8px rgba(73, 207, 157, 0); }
+}
+
+.btnInlineIcon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.btnInlineIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tinyIcon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+}
+
+.tinyIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- INTRO ---------- */
+.introSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.introCard {
+  width: 100%;
+  max-width: 780px;
+  background: rgba(255, 252, 245, 0.96);
+  border: 4px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 10px 0 rgba(74, 44, 29, 0.22);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.introLeft {
+  flex: 0 0 190px;
+  display: flex;
+  justify-content: center;
+}
+
+.introZiviWrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.beretOverlay {
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  width: 56%;
+  transform: translateX(-50%) rotate(-8deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.introRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.introBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffe5f0;
+  border: 2.5px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.introTitle {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.introSub {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.resumePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e1f8ef;
+  border: 2px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ---------- THEMES & GALLERY ---------- */
+.themesSection,
+.gallerySection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(255, 252, 245, 0.95);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 8px 14px;
+}
+
+.panelTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerIcon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+}
+
+.headerIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.panelSub {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.headerBtnGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.themesGrid,
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.themeCard,
+.galleryCard {
+  position: relative;
+  background: #fffdf7;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.2);
+}
+
+.themeCardDone,
+.galleryCardSaved {
+  background: #edfff4;
+}
+
+.themeCardCurrent {
+  border-color: #ff9838;
+  box-shadow: 0 0 0 3px #ffd447, 0 4px 0 rgba(74, 44, 29, 0.2);
+}
+
+.themeCardLocked {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.themePreviewMini,
+.galleryPreviewWrap {
+  position: relative;
+  width: 100%;
+}
+
+.galleryEmptySlot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  border: 2.5px dashed #cbb593;
+  background: #f8f0df;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.emptyIcon {
+  width: 34px;
+  height: 34px;
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(255, 250, 240, 0.52);
+  border-radius: 12px;
+}
+
+.lockOverlay svg {
+  width: 100%;
+  height: 100%;
+}
+
+.orderPill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffd447;
+  border: 2px solid var(--ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.doneCheckBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+}
+
+.themeCardName,
+.galleryCardName {
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* ---------- PLAY ---------- */
+.playSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.guideBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.guideZivi {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.guideSpeech {
+  flex: 1;
+  background: rgba(255, 252, 245, 0.96);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stageTagPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #fffdf6;
+  white-space: nowrap;
+}
+
+.guideText {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.stepProgressMini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 252, 245, 0.94);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 8px;
+  flex-shrink: 0;
+}
+
+.miniStarDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e5d8c2;
+  border: 2px solid var(--ink);
+}
+
+.miniStarFilled {
+  background: #ffd447;
+  transform: scale(1.12);
+}
+
+/* ---------- STUDIO WORKSPACE ---------- */
+.studioWorkspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.easelPane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.easelFrame {
+  width: 100%;
+  max-width: 580px;
+  padding: 10px;
+  border-radius: 22px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 rgba(74, 44, 29, 0.25);
+}
+
+.canvasPaper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  border: 4px solid #f3d2a2;
+  overflow: hidden;
+}
+
+.canvasSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.placedStamp {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.placedSticker {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(74, 44, 29, 0.22));
+}
+
+.cornerBadge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 12%;
+  max-width: 44px;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.toolPane {
+  background: rgba(255, 252, 245, 0.96);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.2);
+}
+
+.toolBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  justify-items: center;
+}
+
+.colorSwatch {
+  width: 100%;
+  max-width: 40px;
+  aspect-ratio: 1;
+  min-width: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  box-shadow: 0 2px 0 rgba(74, 44, 29, 0.25);
+  position: relative;
+}
+
+.colorSwatchSelected {
+  z-index: 2;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px #fffdf6, 0 0 0 5.5px var(--ink);
+}
+
+.brushRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.brushBtn {
+  background: #f8efdc;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.brushDot {
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.pickerItem {
+  background: #f9f1e2;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 58px;
+}
+
+.toolItemSelected {
+  background: #ffe99e !important;
+  box-shadow: 0 0 0 2.5px #ff9838;
+  transform: scale(1.03);
+}
+
+.pickerIcon {
+  width: 34px;
+  height: 34px;
+}
+
+.pickerLabel {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.frameSwatch {
+  width: 34px;
+  height: 26px;
+  border-radius: 6px;
+  border: 5px solid #b87b45;
+}
+
+.actionFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+/* ---------- CELEBRATE & MODAL ---------- */
+.celebrateSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.celebrateCard,
+.modalCard {
+  width: 100%;
+  max-width: 540px;
+  background: #fffcf5;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 10px 0 rgba(74, 44, 29, 0.25);
+}
+
+.celebrateArtworkWrap,
+.modalArtworkWrap {
+  width: min(320px, 88%);
+}
+
+.celebrateZiviLarge {
+  width: 126px;
+  height: 126px;
+}
+
+.celebrateTitle,
+.modalTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.modalSub {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.finaleMiniGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.finaleMiniArt {
+  width: 100%;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(74, 44, 29, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- RESPONSIVE: HP Portrait 375x667 ---------- */
+@media (max-width: 680px) {
+  .stageBadgeName {
+    display: none;
+  }
+  .introCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+    gap: 12px;
+  }
+  .introLeft { flex: none; }
+  .introZiviWrap { width: 130px; height: 130px; }
+  .introRight { align-items: center; }
+  .introActions { justify-content: center; }
+
+  .playSection {
+    flex: none;
+    padding-bottom: 14px;
+  }
+  .studioWorkspace {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: 8px;
+  }
+  .easelPane {
+    flex: none;
+    width: 100%;
+  }
+  .easelFrame {
+    padding: 6px;
+    max-width: 100%;
+  }
+  .toolPane {
+    flex: none;
+    padding: 8px;
+    gap: 7px;
+  }
+  .paletteGrid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .colorSwatch {
+    max-width: 36px;
+    min-width: 28px;
+  }
+  .pickerItem {
+    min-height: 50px;
+    padding: 4px;
+  }
+  .pickerIcon {
+    width: 28px;
+    height: 28px;
+  }
+  .guideText {
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- RESPONSIVE: HP Landscape 568x320 & 667x375 ---------- */
+@media (max-height: 430px) and (orientation: landscape) {
+  .viewport {
+    padding-top: calc(var(--hud-top) + 54px);
+    padding-bottom: 6px;
+  }
+  .introCard {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 16px;
+    gap: 14px;
+  }
+  .introRight {
+    align-items: flex-start;
+  }
+  .introActions {
+    justify-content: flex-start;
+  }
+  .introZiviWrap {
+    width: 108px;
+    height: 108px;
+  }
+  .introTitle {
+    font-size: 1.4rem;
+  }
+  .playSection {
+    flex: 1;
+    padding-bottom: 0;
+  }
+  .guideBar {
+    gap: 6px;
+  }
+  .guideZivi {
+    width: 36px;
+    height: 36px;
+  }
+  .guideSpeech {
+    padding: 3px 10px;
+    flex-wrap: nowrap;
+  }
+  .guideText {
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .studioWorkspace {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    flex: 1;
+    min-height: 0;
+    gap: 8px;
+    align-items: center;
+  }
+  .easelPane {
+    height: 100%;
+    min-height: 0;
+  }
+  .easelFrame {
+    padding: 5px;
+    width: auto;
+    max-width: 268px;
+    max-height: 100%;
+  }
+  .toolPane {
+    padding: 8px;
+    gap: 6px;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  .paletteGrid {
+    gap: 5px;
+  }
+  .colorSwatch {
+    max-width: 28px;
+    min-width: 24px;
+    border-width: 2.5px;
+  }
+  .pickerItem {
+    min-height: 44px;
+    padding: 3px;
+  }
+  .pickerIcon {
+    width: 24px;
+    height: 24px;
+  }
+  .brushBtn {
+    min-height: 40px;
+  }
+  .actionPrimaryBtn,
+  .secondaryBtn {
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+  }
+  .stageBadgeName {
+    display: none;
+  }
+}

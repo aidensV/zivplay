@@ -1,0 +1,1188 @@
+/* ZivPlay — Laut Zivi: gaya responsif bawah laut ramah anak 4 tahun */
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- ANIMASI LATAR LEMBUT ---------- */
+.rayDrift {
+  animation: rayDrift 14s ease-in-out infinite alternate;
+}
+
+.kelpSwayA {
+  transform-origin: 100px 830px;
+  animation: kelpSway 5.6s ease-in-out infinite alternate;
+}
+
+.kelpSwayB {
+  transform-origin: 1300px 830px;
+  animation: kelpSway 6.4s ease-in-out infinite alternate-reverse;
+}
+
+.bubbleFloatA {
+  animation: bubbleUp 7.2s ease-in-out infinite;
+}
+
+.bubbleFloatB {
+  animation: bubbleUp 9s ease-in-out infinite 1.8s;
+}
+
+@keyframes rayDrift {
+  from { transform: translateX(-20px); opacity: 0.2; }
+  to { transform: translateX(26px); opacity: 0.3; }
+}
+
+@keyframes kelpSway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3.5deg); }
+}
+
+@keyframes bubbleUp {
+  0% { transform: translateY(20px); opacity: 0.2; }
+  50% { opacity: 0.65; }
+  100% { transform: translateY(-90px); opacity: 0.1; }
+}
+
+/* ---------- HUD PROGRES ---------- */
+.hudProgress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.28);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.88rem;
+}
+
+.hudZoneName {
+  white-space: nowrap;
+}
+
+.hudDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hudDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #e6f2f5;
+}
+
+.hudDotDone {
+  background: #36b385;
+}
+
+.hudDotActive {
+  background: #ffd147;
+  transform: scale(1.2);
+}
+
+.hudStepCount {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- LAYAR TENGAH (INTRO / SELESAI) ---------- */
+.centerStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--hud-top) + 46px) 16px max(16px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.heroCard {
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(18px, 3.2vw, 30px) clamp(16px, 3vw, 28px);
+  border-radius: 32px;
+  background: rgba(255, 250, 238, 0.95);
+  border: 4px solid var(--ink);
+  box-shadow: 0 10px 0 var(--ink), 0 18px 34px rgba(10, 48, 72, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.heroTopRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.heroMascot {
+  position: relative;
+  width: clamp(104px, 24vw, 148px);
+  height: clamp(104px, 24vw, 148px);
+}
+
+.diveHelmetRing {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.72), rgba(110, 224, 255, 0.32) 66%, rgba(45, 178, 214, 0.22));
+  border: 3px solid rgba(56, 178, 214, 0.7);
+  pointer-events: none;
+}
+
+.heroSwimBuddy,
+.heroSwimBuddy2 {
+  width: clamp(58px, 14vw, 84px);
+  height: clamp(52px, 12vw, 76px);
+  animation: gentleSwim 3.6s ease-in-out infinite alternate;
+}
+
+.heroSwimBuddy2 {
+  animation-delay: 1s;
+}
+
+@keyframes gentleSwim {
+  from { transform: translateY(-5px) rotate(-4deg); }
+  to { transform: translateY(6px) rotate(4deg); }
+}
+
+.brandTag {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #dff8ff;
+  border: 2.5px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  line-height: 1.04;
+  color: #16809c;
+  font-weight: 900;
+  text-shadow: 0 3px 0 rgba(74, 44, 29, 0.16);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.summaryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fff3c2;
+  border: 2.5px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.summaryPill svg {
+  width: 18px;
+  height: 18px;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.bigBtn {
+  min-height: 54px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  color: #fffdf6;
+  font-weight: 900;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: manipulation;
+}
+
+.btnPrimary {
+  background: linear-gradient(180deg, #ff8f4e 0%, #e05638 100%);
+}
+
+.btnTeal {
+  background: linear-gradient(180deg, #3ac9d4 0%, #1d8a9e 100%);
+}
+
+.btnPink {
+  background: linear-gradient(180deg, #ec7bc4 0%, #bf4696 100%);
+}
+
+.btnIconSm {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+}
+
+.btnIconSm svg {
+  width: 100%;
+  height: 100%;
+}
+
+.btnIconXs {
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+}
+
+.btnIconXs svg {
+  width: 100%;
+  height: 100%;
+}
+
+.resetLink {
+  margin-top: 2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resetLinkConfirm {
+  background: #ffe0db;
+  border: 2px solid #c94537;
+  color: #8a241b;
+}
+
+.rewardShowcase {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.rewardItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 118px;
+  padding: 12px 10px;
+  border-radius: 22px;
+  background: #e9faff;
+  border: 3px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.rewardItem svg {
+  width: 64px;
+  height: 58px;
+}
+
+/* ---------- PETA 12 LOKASI ---------- */
+.mapStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--hud-top) + 64px) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mapHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.94);
+  border: 3px solid var(--ink);
+}
+
+.mapHeaderActions {
+  display: flex;
+  gap: 8px;
+}
+
+.miniPillBtn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  color: #fffdf6;
+  font-weight: 900;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mapBoard {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 3.5px solid rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+}
+
+.mapNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(50px, 8vw, 72px);
+  height: clamp(50px, 8vw, 72px);
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #fffdf6;
+  box-shadow: 0 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  touch-action: manipulation;
+}
+
+.mapNodeActive {
+  background: #fff1a8;
+  box-shadow: 0 0 0 5px rgba(255, 230, 100, 0.65), 0 4px 0 var(--ink);
+}
+
+.mapNodeDone {
+  background: #d8faea;
+}
+
+.mapNodeLocked {
+  opacity: 0.56;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+.mapNodeArt {
+  width: 100%;
+  height: 100%;
+}
+
+.mapNodeLabel {
+  position: absolute;
+  bottom: -6px;
+  left: -4px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fffdf6;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.mapNodeCheck {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- PANGGUNG BERMAIN ---------- */
+.playStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--hud-top) + 62px) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stageBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.2);
+  min-height: 46px;
+}
+
+.bannerBackBtn {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e6f6ff;
+  border: 2.5px solid var(--ink);
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.stageBadge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  color: #fffdf6;
+  font-weight: 900;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.stageBannerText {
+  flex: 1;
+  font-size: clamp(0.82rem, 2.2vw, 0.96rem);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.miniZivi {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.boardScene,
+.cleanLayout,
+.gardenLayout {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spatialCanvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* ---------- 1. PEEK ---------- */
+.peekCounter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.peekSlotChip {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 253, 246, 0.72);
+  border: 2.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.peekSlotDone {
+  background: #fff6cf;
+}
+
+.peekChipArt {
+  width: 32px;
+  height: 30px;
+}
+
+.peekChipDot {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.peekSpot {
+  position: absolute;
+  width: clamp(78px, 16vw, 126px);
+  height: clamp(76px, 15vw, 118px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.peekCover {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.peekCoverOpen {
+  transform: translateY(20%) scale(0.76);
+  opacity: 0.45;
+}
+
+.peekCreature {
+  position: absolute;
+  z-index: 3;
+  width: 78%;
+  height: 78%;
+  pointer-events: none;
+}
+
+.emptyBubbleMark {
+  position: absolute;
+  top: 4%;
+  width: 32px;
+  height: 32px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- 2. CLEAN ---------- */
+.cleanOcean {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.trashBtn {
+  position: absolute;
+  width: clamp(62px, 13vw, 96px);
+  height: clamp(64px, 13vw, 98px);
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  transition: transform 0.18s ease, background 0.18s ease;
+  touch-action: manipulation;
+}
+
+.trashSelected {
+  background: rgba(255, 245, 168, 0.92);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 0 0 5px rgba(255, 224, 96, 0.55);
+  z-index: 4;
+}
+
+.cleanSparkleCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 96px;
+  height: 96px;
+}
+
+.binRow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  padding-bottom: 4px;
+}
+
+.binBtn,
+.toolBtn {
+  position: relative;
+  min-width: 84px;
+  max-width: 150px;
+  flex: 1;
+  min-height: 76px;
+  padding: 6px 10px 8px;
+  border-radius: 24px;
+  background: rgba(255, 250, 238, 0.95);
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: manipulation;
+}
+
+.binArtWrap {
+  position: relative;
+  width: 72px;
+  height: 54px;
+}
+
+.binMiniIcon {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fffdf6;
+  border: 2px solid var(--ink);
+}
+
+.binLabel {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.toolBtnActive {
+  background: #fff2a8;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 var(--ink);
+}
+
+.toolIconWrap {
+  width: 48px;
+  height: 48px;
+}
+
+/* ---------- 3. GUIDE ---------- */
+.guidePathSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.guideNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(54px, 11vw, 76px);
+  height: clamp(54px, 11vw, 76px);
+  border-radius: 50%;
+  border: 3.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.guideNodePath {
+  background: rgba(215, 248, 255, 0.86);
+}
+
+.guideNodeNext {
+  background: #fff199;
+  box-shadow: 0 0 0 6px rgba(255, 232, 92, 0.65);
+  z-index: 3;
+}
+
+.guideNodeDone {
+  background: #bdf7dc;
+}
+
+.guideNodeRock {
+  background: transparent;
+  border-color: transparent;
+}
+
+.guideNextRing {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff9852;
+  border: 3px solid var(--ink);
+}
+
+.guideDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #4bc5df;
+}
+
+.guideCheck {
+  width: 30px;
+  height: 30px;
+}
+
+.guideRockIcon {
+  width: 100%;
+  height: 100%;
+}
+
+.guideHomeGoal {
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(68px, 13vw, 108px);
+  height: clamp(68px, 13vw, 108px);
+  pointer-events: none;
+}
+
+.guideSwimmer {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(60px, 12vw, 90px);
+  height: clamp(54px, 10vw, 80px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ---------- 4. CARE ---------- */
+.careObjBtn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(76px, 15vw, 114px);
+  height: clamp(76px, 15vw, 114px);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 3px dashed rgba(255, 255, 255, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.careObjReady {
+  background: rgba(255, 248, 198, 0.56);
+  border-style: solid;
+  border-color: #ffe36b;
+}
+
+.careObjDone {
+  background: rgba(220, 255, 236, 0.45);
+  border-style: solid;
+  border-color: #7ee6b2;
+}
+
+.careCreatureWrap {
+  width: 82%;
+  height: 82%;
+}
+
+.careNeedBubble {
+  position: absolute;
+  top: -18px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fffdf6;
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+}
+
+.careSparkleTag {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- 5. GARDEN ---------- */
+.gardenTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.themeSwatches,
+.gardenModeBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.92);
+  border: 2.5px solid var(--ink);
+}
+
+.themeSwatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+}
+
+.themeSwatchActive {
+  box-shadow: 0 0 0 3px #ffd147;
+  transform: scale(1.12);
+}
+
+.gardenModeBtn {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.gardenModeActive {
+  background: #fff1a8;
+  border-color: var(--ink);
+}
+
+.gardenGoalPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff3c2;
+  border: 2.5px solid var(--ink);
+  font-weight: 900;
+  font-size: 0.86rem;
+}
+
+.gardenGoalPill svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gardenCanvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 26px;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gardenPlacedBtn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(58px, 11vw, 94px);
+  height: clamp(54px, 10vw, 88px);
+  touch-action: manipulation;
+}
+
+.gardenSwim {
+  animation: gentleSwimCentered 4.4s ease-in-out infinite alternate;
+}
+
+.gardenSway {
+  animation: gentleSwayItem 5.2s ease-in-out infinite alternate;
+}
+
+@keyframes gentleSwimCentered {
+  from { transform: translate(-50%, -50%) translateY(-4px) rotate(-3deg); }
+  to { transform: translate(-50%, -50%) translateY(5px) rotate(3deg); }
+}
+
+@keyframes gentleSwayItem {
+  from { transform: translate(-50%, -50%) rotate(-3deg); }
+  to { transform: translate(-50%, -50%) rotate(3deg); }
+}
+
+.gardenItemMoving {
+  filter: drop-shadow(0 0 10px #ffe866);
+  outline: 3px dashed #fffdf6;
+  border-radius: 18px;
+}
+
+.gardenEmptyHint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.gardenTray {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 4px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gardenTrayItem {
+  flex: 0 0 auto;
+  min-width: 74px;
+  padding: 6px 8px;
+  border-radius: 20px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  touch-action: manipulation;
+}
+
+.gardenTrayItemSelected {
+  background: #fff1a8;
+  transform: translateY(-3px);
+}
+
+.gardenTrayReward {
+  box-shadow: 0 0 0 3px #ffd147, 0 4px 0 var(--ink);
+}
+
+.gardenTrayArt {
+  width: 44px;
+  height: 40px;
+}
+
+.gardenTrayLabel {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---------- BANTUAN ---------- */
+.hintGlow {
+  box-shadow: 0 0 0 6px rgba(255, 232, 92, 0.78), 0 0 22px rgba(255, 236, 128, 0.95);
+  border-radius: 24px;
+}
+
+.hintGlowSoft {
+  box-shadow: inset 0 0 0 5px rgba(255, 236, 128, 0.82);
+}
+
+.hintHand {
+  position: absolute;
+  bottom: -18px;
+  right: -8px;
+  width: 34px;
+  height: 36px;
+  z-index: 8;
+  pointer-events: none;
+  animation: hintBounce 1s ease-in-out infinite alternate;
+}
+
+.hintHandBin {
+  position: absolute;
+  top: -20px;
+  right: 8px;
+  width: 32px;
+  height: 34px;
+  z-index: 8;
+  pointer-events: none;
+  animation: hintBounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes hintBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+/* ---------- HP POTRET ---------- */
+@media (max-width: 620px) {
+  .hudProgress {
+    padding: 4px 10px;
+    gap: 5px;
+    font-size: 0.74rem;
+    border-width: 2.5px;
+  }
+
+  .hudDot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .stageBanner {
+    padding: 4px 8px;
+    min-height: 40px;
+    gap: 6px;
+  }
+
+  .stageBannerText {
+    font-size: 0.78rem;
+  }
+
+  .miniZivi {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bigBtn {
+    min-height: 48px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .binBtn,
+  .toolBtn {
+    min-width: 70px;
+    min-height: 68px;
+    padding: 4px 6px;
+    border-radius: 18px;
+  }
+
+  .binArtWrap {
+    width: 58px;
+    height: 44px;
+  }
+}
+
+/* ---------- HP LANSKAP PENDEK ---------- */
+@media (orientation: landscape) and (max-height: 440px) {
+  .centerStage {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .heroCard {
+    max-width: 620px;
+    padding: 12px 18px;
+    gap: 6px;
+    border-radius: 24px;
+  }
+
+  .heroMascot {
+    width: 74px;
+    height: 74px;
+  }
+
+  .heroSwimBuddy,
+  .heroSwimBuddy2 {
+    width: 48px;
+    height: 44px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .bigBtn {
+    min-height: 42px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    border-width: 3px;
+  }
+
+  .playStage,
+  .mapStage {
+    padding-top: calc(var(--hud-top) + 52px);
+    padding-bottom: 6px;
+    gap: 5px;
+  }
+
+  .stageBanner {
+    min-height: 34px;
+    padding: 2px 10px;
+  }
+
+  .miniZivi {
+    width: 26px;
+    height: 26px;
+  }
+
+  .binBtn,
+  .toolBtn {
+    min-height: 54px;
+    padding: 3px 8px;
+    border-radius: 16px;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .binArtWrap {
+    width: 44px;
+    height: 34px;
+  }
+
+  .toolIconWrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gardenTrayItem {
+    min-width: 60px;
+    padding: 4px 6px;
+    border-radius: 14px;
+  }
+
+  .gardenTrayArt {
+    width: 30px;
+    height: 28px;
+  }
+
+  .gardenTrayLabel {
+    display: none;
+  }
+
+  .peekSpot {
+    width: 60px;
+    height: 54px;
+  }
+
+  .trashBtn {
+    width: 54px;
+    height: 56px;
+  }
+
+  .careObjBtn {
+    width: 68px;
+    height: 68px;
+  }
+
+  .guideNode {
+    width: 46px;
+    height: 46px;
+  }
+}

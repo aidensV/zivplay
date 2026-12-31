@@ -1,0 +1,1959 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- HUD PROGRES ---------- */
+.hudProgress {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.95);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  max-width: min(56vw, 280px);
+}
+
+.hudStampMini {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.hudProgressText {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hudDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hudDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e2d4be;
+  border: 2px solid var(--ink);
+}
+
+.hudDotDone {
+  background: #28a68f;
+}
+
+.hudDotActive {
+  background: #ffd147;
+  transform: scale(1.22);
+}
+
+/* ---------- LAYAR TENGAH (INTRO / STASIUN SELESAI / TAMAT) ---------- */
+.centerStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding:
+    calc(var(--hud-top) + 60px)
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.introHero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 20px);
+}
+
+.introTrainWrap {
+  width: clamp(180px, 34vw, 310px);
+  aspect-ratio: 260 / 175;
+}
+
+.introZiviWrap {
+  width: clamp(88px, 16vw, 140px);
+  aspect-ratio: 1 / 1;
+}
+
+.titleCard,
+.celebrationCard,
+.finaleCard {
+  width: 100%;
+  max-width: 580px;
+  padding: clamp(16px, 3vw, 26px);
+  border-radius: 30px;
+  background: rgba(255, 250, 238, 0.96);
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink), 0 16px 30px rgba(74, 44, 29, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.stationPill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.mainTitle {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.6vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.resumeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #e5f7f3;
+  border: 2.5px solid var(--ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.ghostBtn {
+  min-height: 54px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 3.5px solid var(--ink);
+  font-size: 1.08rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: manipulation;
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, #ff7b5d 0%, #df4b3c 100%);
+  color: #fffdf6;
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.secondaryBtn {
+  background: linear-gradient(180deg, #4ec9b0 0%, #24927c 100%);
+  color: #fffdf6;
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.ghostBtn {
+  background: #fff7e4;
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.35);
+}
+
+.btnSvg {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+}
+
+.btnSvg svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- PETA 12 STASIUN ---------- */
+.mapStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding:
+    calc(var(--hud-top) + 64px)
+    max(14px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.mapHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mapTitle {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+  font-weight: 900;
+  color: #fffdf6;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--ink);
+}
+
+.mapSubPill {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.96);
+  border: 2.5px solid var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.mapBoard {
+  width: 100%;
+  padding: clamp(12px, 2.2vw, 22px);
+  border-radius: 28px;
+  background: rgba(255, 250, 238, 0.92);
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 rgba(74, 44, 29, 0.3);
+}
+
+.mapGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+}
+
+.mapNode {
+  position: relative;
+  min-height: 112px;
+  padding: 10px 6px;
+  border-radius: 22px;
+  background: #fffdf7;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  touch-action: manipulation;
+}
+
+.mapNodeDone {
+  background: #e8f8f0;
+  border-color: #1f7d69;
+}
+
+.mapNodeCurrent {
+  background: #fff4c2;
+  border-color: #df4b3c;
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.65), 0 5px 0 var(--ink);
+}
+
+.mapNodeLocked {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.mapNodeNum {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.mapNodeStamp {
+  width: 48px;
+  height: 48px;
+}
+
+.mapTrainPin {
+  position: absolute;
+  top: -18px;
+  right: -8px;
+  width: 52px;
+  aspect-ratio: 260 / 175;
+  pointer-events: none;
+}
+
+.mapNodeLabel {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.mapRoundDots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.mapMiniDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dfd3c0;
+  border: 1.5px solid var(--ink);
+}
+
+.mapMiniDotOn {
+  background: #28a68f;
+}
+
+.mapConnector {
+  display: none;
+}
+
+/* ---------- PANGGUNG BERMAIN ---------- */
+.playStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding:
+    calc(var(--hud-top) + 60px)
+    max(12px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.playHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modeBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.96);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+}
+
+.modeIconBox {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.modeText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.stationMiniName {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.modeTitle {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.stepPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffd147;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.stepStar {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+}
+
+.playCard {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(12px, 2.4vw, 24px);
+  border-radius: 28px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 rgba(74, 44, 29, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boardStack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.6vh, 24px);
+}
+
+.patternPromptRow,
+.splitRow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.6vh, 24px);
+}
+
+.celebVisual,
+.celebBody,
+.finaleHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+/* ---------- MODE TRACK ---------- */
+.trackGrid {
+  width: 100%;
+  max-width: min(540px, 60vh);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trackCell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 3px solid transparent;
+  overflow: visible;
+}
+
+.activeMarker {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #df4b3c;
+  text-shadow: 0 2px 0 #fffdf6;
+  pointer-events: none;
+}
+
+.choiceTray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+}
+
+.choiceTile {
+  width: clamp(74px, 16vw, 108px);
+  height: clamp(74px, 16vw, 108px);
+  padding: 6px;
+  border-radius: 22px;
+  background: #fffdf7;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.3);
+  touch-action: manipulation;
+}
+
+/* ---------- MODE PASSENGER ---------- */
+.ticketStrip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 22px;
+  background: #fff3cc;
+  border: 3px solid var(--ink);
+}
+
+.ticketLocomotive {
+  width: clamp(58px, 12vw, 90px);
+  flex-shrink: 0;
+}
+
+.ticketSlots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ticketPortrait {
+  position: relative;
+  width: clamp(46px, 9vw, 64px);
+  height: clamp(46px, 9vw, 64px);
+  padding: 3px;
+  border-radius: 14px;
+  background: #fffdf8;
+  border: 2.5px solid var(--ink);
+}
+
+.ticketFound {
+  opacity: 0.55;
+  background: #d8f5ea;
+}
+
+.crowdGrid {
+  width: 100%;
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 14px);
+}
+
+.crowdBtn {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 62px;
+  padding: 5px;
+  border-radius: 20px;
+  background: #fffdf8;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.28);
+  touch-action: manipulation;
+}
+
+.crowdPicked {
+  opacity: 0.38;
+  box-shadow: none;
+}
+
+/* ---------- MODE CARGO ---------- */
+.wagonRow {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wagonSlot {
+  position: relative;
+  width: clamp(64px, 13vw, 88px);
+  height: clamp(64px, 13vw, 88px);
+  padding: 6px;
+  border-radius: 18px;
+  background: #fff8e8;
+  border: 3.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wagonIcon {
+  width: 100%;
+  height: 100%;
+}
+
+.colorTag {
+  position: absolute;
+  bottom: -6px;
+  width: 24px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.dockGrid {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 14px);
+}
+
+.dockBtn {
+  aspect-ratio: 1 / 1;
+  min-height: 64px;
+  padding: 7px;
+  border-radius: 20px;
+  background: #fffdf7;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(74, 44, 29, 0.3);
+  touch-action: manipulation;
+}
+
+/* ---------- MODE PATTERN ---------- */
+.patternStarterBox {
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: #e9f5ff;
+  border: 3px solid var(--ink);
+}
+
+.patternRow,
+.patternTargetRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.patternCar {
+  width: clamp(50px, 10vw, 72px);
+  height: clamp(50px, 10vw, 72px);
+  padding: 6px;
+  border-radius: 16px;
+  background: #fffdf8;
+  border: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.patternEmpty {
+  background: #fff5df;
+  border-style: dashed;
+}
+
+.questionMark {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #df4b3c;
+}
+
+/* ---------- MODE COUNT & SIGNAL ---------- */
+.wagonProgressRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.carPip {
+  width: 24px;
+  height: 12px;
+  border-radius: 999px;
+  background: #e5d7c1;
+  border: 2.5px solid var(--ink);
+}
+
+.carPipDone {
+  background: #28a68f;
+}
+
+.carPipActive {
+  background: #ffd147;
+  transform: scale(1.18);
+}
+
+.countStageCard {
+  min-width: 180px;
+  min-height: 136px;
+  padding: 16px 24px;
+  border-radius: 26px;
+  background: #fffdf8;
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.countItemsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 200px;
+}
+
+.countItem {
+  width: clamp(54px, 12vw, 74px);
+  height: clamp(54px, 12vw, 74px);
+}
+
+.ticketChoiceBtn {
+  position: relative;
+  width: clamp(78px, 17vw, 112px);
+  height: clamp(78px, 17vw, 112px);
+  padding: 8px;
+  border-radius: 22px;
+  background: #fff8de;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(74, 44, 29, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.ticketDotsBox {
+  width: 100%;
+  height: 100%;
+}
+
+.ticketNumBadge {
+  position: absolute;
+  bottom: -8px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fffdf6;
+  font-size: 0.82rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signalCartCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 22px;
+  border-radius: 28px;
+  background: #fffdf8;
+  border: 5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.25);
+}
+
+.signalCartLoco {
+  width: clamp(130px, 28vw, 200px);
+  aspect-ratio: 260 / 175;
+}
+
+.signalCartBadge {
+  width: clamp(54px, 12vw, 76px);
+  height: clamp(54px, 12vw, 76px);
+}
+
+.signalGateRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 22px);
+}
+
+.signalGateBtn {
+  position: relative;
+  width: clamp(86px, 20vw, 118px);
+  height: clamp(86px, 20vw, 118px);
+  padding: 8px;
+  border-radius: 24px;
+  background: #fffdf8;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(74, 44, 29, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.signalLampBox {
+  width: 100%;
+  height: 100%;
+}
+
+.signalSymbolMini {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fffdf6;
+  border: 2.5px solid var(--ink);
+}
+
+/* ---------- STATE & INDIKATOR BANTU ---------- */
+.activeGlow {
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.85), 0 4px 12px rgba(223, 75, 60, 0.25);
+  border-color: #df4b3c !important;
+}
+
+.cellDone {
+  background: #e6f8f1;
+}
+
+.hintPulse {
+  animation: gentleHintPulse 0.9s ease-in-out infinite;
+  border-color: #df4b3c !important;
+}
+
+@keyframes gentleHintPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 209, 71, 0.8), 0 5px 0 rgba(74, 44, 29, 0.3);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 8px rgba(255, 209, 71, 0.45), 0 6px 0 rgba(74, 44, 29, 0.3);
+  }
+}
+
+.doneCheck {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+}
+
+.doneCheckSm {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+}
+
+.guideCorner {
+  position: fixed;
+  bottom: max(6px, env(safe-area-inset-bottom));
+  left: max(6px, env(safe-area-inset-left));
+  pointer-events: none;
+  z-index: 20;
+}
+
+.guideZivi {
+  width: clamp(54px, 9vw, 84px);
+  height: clamp(54px, 9vw, 84px);
+}
+
+.sparkleOverlay {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ---------- PERAYAAN ---------- */
+.bigStamp {
+  width: 98px;
+  height: 98px;
+}
+
+.celebTrainRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+
+.celebTrain {
+  width: clamp(140px, 28vw, 210px);
+  aspect-ratio: 260 / 175;
+}
+
+.celebZivi,
+.finaleZivi {
+  width: 90px;
+  height: 90px;
+}
+
+.celebTitle {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.8vw, 2rem);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.passportGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #fff3d2;
+  border: 3px solid var(--ink);
+}
+
+.passportStamp {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* ---------- HP POTRET ---------- */
+@media (max-width: 620px) {
+  .mapGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mapNode {
+    min-height: 96px;
+    padding: 8px 4px;
+  }
+
+  .mapNodeStamp {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mapTrainPin {
+    width: 42px;
+    top: -14px;
+    right: -6px;
+  }
+
+  .playCard {
+    padding: 10px;
+  }
+
+  .boardStack {
+    gap: 10px;
+  }
+
+  .ticketStrip {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .ticketLocomotive {
+    width: 46px;
+  }
+
+  .ticketSlots {
+    gap: 4px;
+  }
+
+  .ticketPortrait {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
+    border-radius: 10px;
+  }
+
+  .crowdGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .crowdBtn {
+    min-height: 52px;
+    padding: 4px;
+    border-radius: 16px;
+  }
+
+  .finaleCard {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .finaleHeader {
+    gap: 8px;
+  }
+
+  .finaleZivi {
+    width: 68px;
+    height: 68px;
+  }
+
+  .celebTitle {
+    font-size: 1.32rem;
+  }
+
+  .passportGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .guideCorner {
+    display: none;
+  }
+
+  .hudDots {
+    display: none;
+  }
+}
+
+/* ---------- HP LANSKAP PENDEK ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .centerStage,
+  .playStage,
+  .mapStage {
+    padding:
+      calc(var(--hud-top) + 48px)
+      max(12px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .centerStage {
+    justify-content: center;
+  }
+
+  .introStage {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .introHero {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .introTrainWrap {
+    width: 156px;
+  }
+
+  .introZiviWrap {
+    width: 64px;
+  }
+
+  .titleCard {
+    max-width: 400px;
+    padding: 12px 16px;
+    gap: 8px;
+    border-radius: 24px;
+    border-width: 3.5px;
+    box-shadow: 0 5px 0 var(--ink), 0 10px 20px rgba(74, 44, 29, 0.2);
+  }
+
+  .mainTitle {
+    font-size: 1.55rem;
+  }
+
+  .stationPill,
+  .resumeBadge {
+    padding: 3px 10px;
+    font-size: 0.78rem;
+  }
+
+  .hudStampMini {
+    width: 22px;
+    height: 22px;
+  }
+
+  .introActions {
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .ghostBtn {
+    min-height: 44px;
+    padding: 6px 16px;
+    font-size: 0.94rem;
+    border-width: 3px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .btnSvg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Peta 12 stasiun */
+  .mapHeader {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mapTitle {
+    font-size: 1.25rem;
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-shadow: 0 3px 0 var(--ink);
+  }
+
+  .mapSubPill {
+    padding: 2px 10px;
+    font-size: 0.76rem;
+  }
+
+  .mapBoard {
+    padding: 10px 12px;
+    border-radius: 22px;
+    border-width: 3.5px;
+    box-shadow: 0 5px 0 rgba(74, 44, 29, 0.28);
+  }
+
+  .mapGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mapNode {
+    min-height: 82px;
+    padding: 6px 3px 5px;
+    border-radius: 16px;
+    border-width: 2.5px;
+    gap: 2px;
+  }
+
+  .mapNodeNum {
+    top: 3px;
+    left: 5px;
+    font-size: 0.64rem;
+  }
+
+  .mapNodeStamp {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mapTrainPin {
+    top: -10px;
+    right: -4px;
+    width: 34px;
+  }
+
+  .mapNodeLabel {
+    font-size: 0.68rem;
+  }
+
+  .mapMiniDot {
+    width: 6px;
+    height: 6px;
+    border-width: 1px;
+  }
+
+  /* Header bermain & kartu utama */
+  .playHeader {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .modeBanner {
+    padding: 3px 12px 3px 6px;
+    gap: 7px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .modeIconBox {
+    width: 26px;
+    height: 26px;
+  }
+
+  .stationMiniName {
+    font-size: 0.64rem;
+  }
+
+  .modeTitle {
+    font-size: 0.86rem;
+  }
+
+  .stepPill {
+    padding: 3px 12px;
+    font-size: 0.84rem;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .stepStar {
+    width: 16px;
+    height: 16px;
+  }
+
+  .playCard {
+    padding: 10px 14px;
+    border-radius: 22px;
+    border-width: 3.5px;
+    box-shadow: 0 5px 0 rgba(74, 44, 29, 0.26);
+    overflow: hidden;
+  }
+
+  .boardStack {
+    height: 100%;
+    gap: 8px;
+  }
+
+  .guideCorner {
+    display: none;
+  }
+
+  /* Susun Rel: papan rel di kiri, pilihan 2x2 di kanan */
+  .trackBoard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 36px);
+  }
+
+  .trackGrid {
+    width: auto;
+    max-width: none;
+    grid-template-columns: repeat(3, 92px);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .trackCell {
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;
+  }
+
+  .activeMarker {
+    font-size: 1.5rem;
+  }
+
+  .doneCheck {
+    width: 22px;
+    height: 22px;
+    top: -6px;
+    right: -6px;
+  }
+
+  .doneCheckSm {
+    width: 18px;
+    height: 18px;
+    top: -5px;
+    right: -5px;
+  }
+
+  .trackChoices {
+    display: grid;
+    grid-template-columns: repeat(2, 78px);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .choiceTile {
+    width: 78px;
+    height: 78px;
+    padding: 5px;
+    border-radius: 18px;
+    border-width: 3px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.3);
+  }
+
+  /* Cari Penumpang: strip tiket di atas, kerumunan 6x2 di bawah */
+  .passengerBoard {
+    gap: 8px;
+  }
+
+  .ticketStrip {
+    padding: 4px 10px;
+    gap: 8px;
+    border-radius: 16px;
+    border-width: 2.5px;
+  }
+
+  .ticketLocomotive {
+    width: 56px;
+  }
+
+  .ticketSlots {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .ticketPortrait {
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    border-radius: 12px;
+    border-width: 2px;
+  }
+
+  .crowdGrid {
+    width: auto;
+    max-width: 100%;
+    grid-template-columns: repeat(6, 68px);
+    gap: 8px;
+  }
+
+  .crowdBtn {
+    width: 68px;
+    height: 68px;
+    min-height: 0;
+    padding: 4px;
+    border-radius: 16px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 rgba(74, 44, 29, 0.28);
+  }
+
+  /* Muat Barang: gerbong 1 baris di atas, dermaga 4x2 di bawah */
+  .cargoBoard {
+    gap: 10px;
+  }
+
+  .wagonRow {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .wagonSlot {
+    width: 62px;
+    height: 62px;
+    padding: 5px;
+    border-radius: 14px;
+    border-width: 3px;
+  }
+
+  .colorTag {
+    bottom: -5px;
+    width: 18px;
+    height: 8px;
+  }
+
+  .dockGrid {
+    width: auto;
+    max-width: 100%;
+    grid-template-columns: repeat(4, 62px);
+    gap: 8px;
+  }
+
+  .dockBtn {
+    width: 62px;
+    height: 62px;
+    min-height: 0;
+    padding: 5px;
+    border-radius: 16px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 rgba(74, 44, 29, 0.3);
+  }
+
+  /* Pola Gerbong: contoh & target sejajar di atas, pilihan di bawah */
+  .patternBoard {
+    gap: 12px;
+  }
+
+  .patternPromptRow {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .patternStarterBox {
+    padding: 6px 8px;
+    border-radius: 16px;
+    border-width: 2.5px;
+  }
+
+  .patternRow,
+  .patternTargetRow {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .patternCar {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    border-radius: 12px;
+    border-width: 2.5px;
+  }
+
+  .questionMark {
+    font-size: 1.25rem;
+  }
+
+  .patternChoices {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  /* Tiket Hitung & Sinyal Jalur: berdampingan */
+  .countBoard,
+  .signalBoard {
+    gap: 10px;
+  }
+
+  .wagonProgressRow {
+    gap: 6px;
+  }
+
+  .carPip {
+    width: 20px;
+    height: 10px;
+    border-width: 2px;
+  }
+
+  .splitRow {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: clamp(16px, 4vw, 34px);
+  }
+
+  .countStageCard {
+    min-width: 148px;
+    min-height: 128px;
+    padding: 12px 16px;
+    border-radius: 22px;
+    border-width: 3.5px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .countItemsGrid {
+    gap: 8px;
+    max-width: 132px;
+  }
+
+  .countItem {
+    width: 52px;
+    height: 52px;
+  }
+
+  .countChoices {
+    display: grid;
+    grid-template-columns: repeat(2, 74px);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .ticketChoiceBtn {
+    width: 74px;
+    height: 74px;
+    padding: 6px;
+    border-radius: 18px;
+    border-width: 3px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.3);
+  }
+
+  .ticketNumBadge {
+    width: 22px;
+    height: 22px;
+    bottom: -6px;
+    right: -4px;
+    font-size: 0.74rem;
+  }
+
+  .signalCartCard {
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 22px;
+    border-width: 4px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.25);
+  }
+
+  .signalCartLoco {
+    width: 136px;
+  }
+
+  .signalCartBadge {
+    width: 50px;
+    height: 50px;
+  }
+
+  .signalGateRow {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .signalGateBtn {
+    width: 78px;
+    height: 78px;
+    padding: 6px;
+    border-radius: 18px;
+    border-width: 3px;
+    box-shadow: 0 4px 0 rgba(74, 44, 29, 0.3);
+  }
+
+  .signalSymbolMini {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    bottom: -5px;
+    right: -5px;
+    border-width: 2px;
+  }
+
+  /* Perayaan stasiun selesai & tamat */
+  .celebrationCard {
+    flex-direction: row;
+    max-width: 620px;
+    padding: 12px 18px;
+    gap: 18px;
+    border-radius: 24px;
+    border-width: 3.5px;
+    box-shadow: 0 5px 0 var(--ink), 0 10px 20px rgba(74, 44, 29, 0.2);
+  }
+
+  .celebVisual {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .celebBody {
+    gap: 8px;
+    flex: 1;
+  }
+
+  .bigStamp {
+    width: 68px;
+    height: 68px;
+  }
+
+  .celebTrainRow {
+    gap: 6px;
+  }
+
+  .celebTrain {
+    width: 118px;
+  }
+
+  .celebZivi {
+    width: 58px;
+    height: 58px;
+  }
+
+  .celebTitle {
+    font-size: 1.3rem;
+  }
+
+  .finaleCard {
+    flex-direction: row;
+    max-width: 630px;
+    padding: 12px 16px;
+    gap: 14px;
+    border-radius: 24px;
+    border-width: 3.5px;
+    box-shadow: 0 5px 0 var(--ink), 0 10px 20px rgba(74, 44, 29, 0.2);
+  }
+
+  .finaleHeader {
+    gap: 6px;
+    flex: 1;
+  }
+
+  .finaleZivi {
+    width: 58px;
+    height: 58px;
+  }
+
+  .passportGrid {
+    width: 244px;
+    flex-shrink: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    border-radius: 16px;
+    border-width: 2.5px;
+  }
+
+  .hudProgress {
+    padding: 3px 10px 3px 5px;
+    gap: 6px;
+    border-width: 2.5px;
+  }
+
+  .hudProgressText {
+    font-size: 0.84rem;
+  }
+
+  .hudDot {
+    width: 8px;
+    height: 8px;
+    border-width: 1.5px;
+  }
+}
+
+/* ---------- HP LANSKAP SANGAT PENDEK (568x320) ---------- */
+@media (orientation: landscape) and (max-height: 350px) {
+  .centerStage,
+  .playStage,
+  .mapStage {
+    padding:
+      calc(var(--hud-top) + 46px)
+      max(10px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+    gap: 5px;
+  }
+
+  .introTrainWrap {
+    width: 136px;
+  }
+
+  .introZiviWrap {
+    width: 54px;
+  }
+
+  .titleCard {
+    max-width: 350px;
+    padding: 10px 14px;
+    gap: 6px;
+  }
+
+  .mainTitle {
+    font-size: 1.38rem;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .ghostBtn {
+    min-height: 40px;
+    padding: 5px 14px;
+    font-size: 0.88rem;
+  }
+
+  /* Peta 12 stasiun */
+  .mapTitle {
+    font-size: 1.1rem;
+  }
+
+  .mapBoard {
+    padding: 8px 10px;
+  }
+
+  .mapGrid {
+    gap: 6px;
+  }
+
+  .mapNode {
+    min-height: 70px;
+    padding: 5px 2px 4px;
+    border-radius: 14px;
+  }
+
+  .mapNodeStamp {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mapTrainPin {
+    top: -8px;
+    right: -3px;
+    width: 28px;
+  }
+
+  .mapNodeLabel {
+    font-size: 0.62rem;
+  }
+
+  /* Bermain */
+  .modeBanner {
+    padding: 2px 10px 2px 5px;
+    gap: 6px;
+  }
+
+  .modeIconBox {
+    width: 22px;
+    height: 22px;
+  }
+
+  .modeTitle {
+    font-size: 0.8rem;
+  }
+
+  .stationMiniName {
+    font-size: 0.58rem;
+  }
+
+  .stepPill {
+    padding: 2px 10px;
+    font-size: 0.78rem;
+  }
+
+  .playCard {
+    padding: 8px 12px;
+    border-radius: 18px;
+    border-width: 3px;
+  }
+
+  .boardStack {
+    gap: 6px;
+  }
+
+  /* Susun Rel */
+  .trackBoard {
+    gap: 18px;
+  }
+
+  .trackGrid {
+    grid-template-columns: repeat(3, 76px);
+    gap: 6px;
+  }
+
+  .trackCell {
+    width: 76px;
+    height: 76px;
+  }
+
+  .trackChoices {
+    grid-template-columns: repeat(2, 68px);
+    gap: 8px;
+  }
+
+  .choiceTile {
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+  }
+
+  /* Cari Penumpang */
+  .ticketStrip {
+    padding: 3px 8px;
+    gap: 6px;
+  }
+
+  .ticketLocomotive {
+    width: 46px;
+  }
+
+  .ticketPortrait {
+    width: 38px;
+    height: 38px;
+  }
+
+  .crowdGrid {
+    grid-template-columns: repeat(6, 56px);
+    gap: 6px;
+  }
+
+  .crowdBtn {
+    width: 56px;
+    height: 56px;
+    border-radius: 13px;
+  }
+
+  /* Muat Barang */
+  .cargoBoard {
+    gap: 8px;
+  }
+
+  .wagonRow {
+    gap: 6px;
+  }
+
+  .wagonSlot {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+  }
+
+  .dockGrid {
+    grid-template-columns: repeat(4, 54px);
+    gap: 6px;
+  }
+
+  .dockBtn {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+  }
+
+  /* Pola Gerbong */
+  .patternBoard {
+    gap: 10px;
+  }
+
+  .patternPromptRow {
+    gap: 8px;
+  }
+
+  .patternStarterBox {
+    padding: 5px 6px;
+  }
+
+  .patternRow,
+  .patternTargetRow {
+    gap: 4px;
+  }
+
+  .patternCar {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+    border-radius: 10px;
+    border-width: 2px;
+  }
+
+  .patternChoices {
+    gap: 10px;
+  }
+
+  /* Tiket Hitung & Sinyal Jalur */
+  .countBoard,
+  .signalBoard {
+    gap: 6px;
+  }
+
+  .splitRow {
+    gap: 16px;
+  }
+
+  .countStageCard {
+    min-width: 128px;
+    min-height: 112px;
+    padding: 8px 12px;
+  }
+
+  .countItemsGrid {
+    gap: 6px;
+    max-width: 108px;
+  }
+
+  .countItem {
+    width: 44px;
+    height: 44px;
+  }
+
+  .countChoices {
+    grid-template-columns: repeat(2, 64px);
+    gap: 8px;
+  }
+
+  .ticketChoiceBtn {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+
+  .signalCartCard {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .signalCartLoco {
+    width: 112px;
+  }
+
+  .signalCartBadge {
+    width: 42px;
+    height: 42px;
+  }
+
+  .signalGateRow {
+    gap: 8px;
+  }
+
+  .signalGateBtn {
+    width: 68px;
+    height: 68px;
+    border-radius: 15px;
+  }
+
+  .signalSymbolMini {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Perayaan stasiun selesai & tamat */
+  .celebrationCard {
+    max-width: 530px;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .bigStamp {
+    width: 56px;
+    height: 56px;
+  }
+
+  .celebTrain {
+    width: 100px;
+  }
+
+  .celebZivi {
+    width: 48px;
+    height: 48px;
+  }
+
+  .celebTitle {
+    font-size: 1.12rem;
+  }
+
+  .finaleCard {
+    max-width: 540px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .finaleZivi {
+    width: 46px;
+    height: 46px;
+  }
+
+  .passportGrid {
+    width: 210px;
+    gap: 5px;
+    padding: 6px;
+  }
+}

@@ -1,0 +1,1335 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding:
+    calc(var(--hud-top) + 58px)
+    max(12px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.fullPane {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- HUD STAGE PILL ---------- */
+.stageProgressPill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 251, 242, 0.95);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(16, 20, 48, 0.45);
+  max-width: min(460px, 58vw);
+}
+
+.stageBadgeName {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stageDotsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stageChip {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e6ebfa;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.stageChip svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stageChipDone {
+  background: #b6f2cd;
+  opacity: 1;
+}
+
+.stageChipActive {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ---------- BUTTONS ---------- */
+.primaryBtn,
+.secondaryBtn,
+.launchBtn {
+  min-height: 46px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+  font-size: 0.96rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 4px 0 var(--ink);
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, #ffb347 0%, #ff7b3d 100%);
+  color: #fffdf6;
+}
+
+.secondaryBtn {
+  background: linear-gradient(180deg, #fffdf6 0%, #e7eefc 100%);
+  color: var(--ink);
+}
+
+.secondaryBtn:disabled {
+  opacity: 0.45;
+}
+
+.launchBtnReady {
+  background: linear-gradient(180deg, #ff994d 0%, #e85a4b 100%);
+  color: #fffdf6;
+  animation: pulseReady 1.3s ease-in-out infinite;
+}
+
+.saveBtnReady {
+  background: linear-gradient(180deg, #52df9f 0%, #249b72 100%);
+  color: #fffdf6;
+  animation: pulseReady 1.3s ease-in-out infinite;
+}
+
+.launchBtnWait {
+  background: #d8dfef;
+  color: #5b647d;
+  opacity: 0.8;
+}
+
+@keyframes pulseReady {
+  0%, 100% { box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(255, 209, 71, 0.6); }
+  50% { box-shadow: 0 4px 0 var(--ink), 0 0 0 8px rgba(255, 209, 71, 0); }
+}
+
+.btnInlineIcon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.btnInlineIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tinyIcon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+}
+
+.tinyIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- INTRO ---------- */
+.introSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.introCard {
+  width: 100%;
+  max-width: 780px;
+  background: rgba(255, 250, 240, 0.96);
+  border: 4px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 10px 0 rgba(16, 20, 48, 0.45);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.introLeft {
+  flex: 0 0 190px;
+  display: flex;
+  justify-content: center;
+}
+
+.introZiviWrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.helmetOverlay {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 72%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.introRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.introBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffe99e;
+  border: 2.5px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.introTitle {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.introSub {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.resumePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e1f8ef;
+  border: 2px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ---------- PLANETS & COLLECTION ---------- */
+.planetsSection,
+.collectionSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(255, 250, 240, 0.94);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 8px 14px;
+}
+
+.panelTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerIcon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+}
+
+.headerIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.panelSub {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.headerBtnGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.planetsGrid,
+.collectionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.planetCard,
+.collectionCard {
+  position: relative;
+  background: rgba(255, 250, 240, 0.94);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 0 rgba(16, 20, 48, 0.35);
+}
+
+.planetCardDone,
+.collectionCardSaved {
+  background: #e9fff3;
+}
+
+.planetCardCurrent {
+  border-color: #ffd147;
+  box-shadow: 0 0 0 3px #ffd147, 0 4px 0 rgba(16, 20, 48, 0.35);
+}
+
+.planetCardLocked {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.planetMiniWrap,
+.collectionPlanetWrap {
+  position: relative;
+  width: 82px;
+  height: 82px;
+}
+
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lockOverlay svg {
+  width: 100%;
+  height: 100%;
+}
+
+.orderPill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffd147;
+  border: 2px solid var(--ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.doneCheckBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+}
+
+.planetCardName,
+.collectionCardName {
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.collectionBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.miniCreatureIcon {
+  width: 26px;
+  height: 26px;
+}
+
+.countTag,
+.visitTag {
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff0c2;
+  border: 1.5px solid var(--ink);
+}
+
+.visitTag {
+  background: #e2ecff;
+}
+
+/* ---------- PLAY SECTION ---------- */
+.playSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.guideBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.guideZivi {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.guideSpeech {
+  flex: 1;
+  background: rgba(255, 251, 242, 0.96);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stageTagPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.guideText {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.stepProgressMini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 251, 242, 0.9);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 8px;
+  flex-shrink: 0;
+}
+
+.miniStarDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d7dfef;
+  border: 2px solid var(--ink);
+}
+
+.miniStarFilled {
+  background: #ffd147;
+  transform: scale(1.12);
+}
+
+.stageCard {
+  flex: 1;
+  min-height: 0;
+  background: rgba(20, 29, 68, 0.68);
+  backdrop-filter: blur(4px);
+  border: 3.5px solid rgba(255, 248, 224, 0.85);
+  border-radius: 26px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- 1. LAUNCH ---------- */
+.launchLayout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.85fr) 1.35fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.launchpadPane {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(16, 24, 64, 0.65) 0%, rgba(56, 76, 138, 0.55) 100%);
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 18px;
+  overflow: hidden;
+}
+
+.planetPeek {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 62px;
+  height: 62px;
+}
+
+.launchpadRocket {
+  width: min(124px, 42%);
+  aspect-ratio: 100 / 120;
+  z-index: 2;
+}
+
+.launchpadBase {
+  width: 72%;
+  height: 16px;
+  border-radius: 10px;
+  background: #ffd147;
+  border: 3px solid var(--ink);
+  margin-top: 2px;
+}
+
+.cargoPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 0;
+}
+
+.slotStrip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cargoSlot {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2.5px dashed rgba(255, 242, 178, 0.7);
+  padding: 5px;
+  opacity: 0.62;
+}
+
+.cargoSlotCurrent {
+  opacity: 1;
+  border-style: solid;
+  border-color: #ffd147;
+  background: rgba(255, 209, 71, 0.25);
+  transform: scale(1.08);
+}
+
+.cargoSlotFilled {
+  opacity: 1;
+  border-style: solid;
+  border-color: #6ce0a0;
+  background: rgba(108, 224, 160, 0.3);
+}
+
+.slotCheck {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+}
+
+.cargoRack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.cargoBtn {
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 3px 0 var(--ink);
+  min-height: 68px;
+}
+
+.cargoBtnUsed {
+  opacity: 0.35;
+}
+
+.cargoIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.cargoLabel {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* ---------- 2. FLY ---------- */
+.flyWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.flyArena {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 82% 48%, rgba(255, 209, 71, 0.16), transparent 55%),
+    rgba(12, 18, 48, 0.72);
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.flyGoalPlanet {
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translateY(-50%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.flyHazard {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.flyGate {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.flyGate svg {
+  width: 100%;
+  height: 100%;
+}
+
+.flyGateDone {
+  opacity: 0.35;
+}
+
+.flyGateNext {
+  filter: drop-shadow(0 0 10px #ffd147);
+}
+
+.flyRocket {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.flyPadRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dirBtn {
+  width: 54px;
+  height: 46px;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+/* ---------- 3. CONSTELLATION ---------- */
+.constellationHeader {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.constellationPill {
+  background: #fff7d6;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.constellationSky {
+  position: relative;
+  flex: 1;
+  min-height: 170px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 48%, rgba(120, 145, 255, 0.25), rgba(10, 14, 42, 0.86));
+  border: 2.5px solid rgba(255, 232, 138, 0.48);
+  touch-action: none;
+  overflow: hidden;
+}
+
+.constellationSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.starNode {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #3a4a85;
+  border: 3px solid #fffdf2;
+  color: #fffdf2;
+  font-size: 1.05rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.starNodeLit {
+  background: #ffd147;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.starNodeNext {
+  background: #7bf0ff;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 6px rgba(123, 240, 255, 0.4);
+}
+
+/* ---------- 4. CREATURE ---------- */
+.creatureFindArea,
+.creatureCareArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.creatureBanner {
+  align-self: center;
+  background: #fff7d6;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.spotsCanvas {
+  position: relative;
+  flex: 1;
+  min-height: 170px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(64, 72, 130, 0.35) 0%, rgba(164, 188, 224, 0.28) 100%);
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.hideSpotBtn {
+  position: absolute;
+  width: 82px;
+  height: 70px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hideSpotBtn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.peekBadge {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffd147;
+  border: 2.5px solid var(--ink);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.creatureHero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.creatureAvatar {
+  width: 120px;
+  height: 120px;
+}
+
+.wantBubble {
+  background: #fffdf6;
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 5px 0 rgba(16, 20, 48, 0.35);
+}
+
+.wantIcon {
+  width: 54px;
+  height: 54px;
+}
+
+.wantText {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.careChoicesRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+
+.careBtn {
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 0 var(--ink);
+  min-height: 76px;
+}
+
+.careIcon {
+  width: 46px;
+  height: 46px;
+}
+
+.careLabel {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* ---------- 5. COLLECT ---------- */
+.collectLayout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.orbitCanvas {
+  position: relative;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14), rgba(10, 14, 42, 0.72));
+  border: 2.5px dashed rgba(255, 232, 138, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 170px;
+}
+
+.orbitPlanetWrap {
+  width: min(240px, 82%);
+  aspect-ratio: 1;
+}
+
+.orbitTapHint {
+  position: absolute;
+  bottom: 10px;
+  background: rgba(255, 250, 240, 0.92);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.collectTrayPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.treasureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.treasureBtn {
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 68px;
+}
+
+.treasureBtnSelected {
+  background: #ffe99e;
+  box-shadow: 0 0 0 3px #ffd147;
+  transform: scale(1.03);
+}
+
+.treasureIcon {
+  width: 38px;
+  height: 38px;
+}
+
+.treasureLabel {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.collectActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ---------- CELEBRATE & MODAL ---------- */
+.celebrateSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.celebrateCard,
+.modalCard {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255, 250, 240, 0.97);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 10px 0 rgba(16, 20, 48, 0.45);
+}
+
+.celebrateVisualRow,
+.modalVisualRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.celebratePlanet,
+.modalPlanet {
+  width: 128px;
+  height: 128px;
+}
+
+.celebrateCreature,
+.modalCreature {
+  width: 104px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.creatureNameTag {
+  font-size: 0.78rem;
+  font-weight: 900;
+  background: #ffe99e;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.celebrateZiviLarge {
+  width: 130px;
+  height: 130px;
+}
+
+.celebrateTitle,
+.modalTitle {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.modalSub {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.finaleMiniGrid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.finaleMiniPlanet {
+  width: 60px;
+  height: 60px;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(14, 18, 44, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- HINTS ---------- */
+.hintGlow {
+  box-shadow: 0 0 0 4px #ffd147, 0 0 18px 4px rgba(255, 209, 71, 0.85) !important;
+}
+
+.shake {
+  animation: gentleShake 0.32s ease-in-out;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ---------- RESPONSIVE: HP Portrait 375x667 ---------- */
+@media (max-width: 640px) {
+  .stageBadgeName {
+    display: none;
+  }
+  .introCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+    gap: 12px;
+  }
+  .introLeft { flex: none; }
+  .introZiviWrap { width: 132px; height: 132px; }
+  .introRight { align-items: center; }
+  .introActions { justify-content: center; }
+
+  .launchLayout,
+  .collectLayout {
+    grid-template-columns: 1fr;
+  }
+  .launchpadPane {
+    min-height: 150px;
+    padding-bottom: 10px;
+  }
+  .launchpadRocket {
+    width: 84px;
+  }
+  .guideText {
+    font-size: 0.82rem;
+  }
+  .orbitPlanetWrap {
+    width: 154px;
+  }
+  .treasureGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- RESPONSIVE: HP Landscape 568x320 & 667x375 ---------- */
+@media (max-height: 430px) and (orientation: landscape) {
+  .viewport {
+    padding-top: calc(var(--hud-top) + 54px);
+    padding-bottom: 6px;
+  }
+  .introCard {
+    flex-direction: row;
+    text-align: left;
+    padding: 12px 16px;
+    gap: 14px;
+  }
+  .introRight {
+    align-items: flex-start;
+  }
+  .introActions {
+    justify-content: flex-start;
+  }
+  .introZiviWrap {
+    width: 112px;
+    height: 112px;
+  }
+  .introTitle {
+    font-size: 1.45rem;
+  }
+  .guideBar {
+    gap: 6px;
+  }
+  .guideZivi {
+    width: 40px;
+    height: 40px;
+  }
+  .guideSpeech {
+    padding: 3px 10px;
+    flex-wrap: nowrap;
+  }
+  .guideText {
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stageCard {
+    padding: 6px;
+  }
+  .launchLayout {
+    grid-template-columns: 0.65fr 1.35fr;
+    gap: 8px;
+  }
+  .collectLayout {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 8px;
+  }
+  .launchpadPane {
+    min-height: 0;
+    padding-bottom: 8px;
+  }
+  .planetPeek {
+    width: 42px;
+    height: 42px;
+  }
+  .cargoPane {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .slotStrip {
+    gap: 5px;
+  }
+  .cargoSlot {
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+  }
+  .cargoRack {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .cargoBtn {
+    min-height: 38px;
+    padding: 2px 4px;
+  }
+  .cargoIcon {
+    width: 22px;
+    height: 22px;
+  }
+  .cargoLabel {
+    font-size: 0.62rem;
+  }
+  .launchBtn,
+  .secondaryBtn {
+    min-height: 32px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+  }
+  .flyArena {
+    min-height: 120px;
+  }
+  .flyPadRow {
+    gap: 8px;
+  }
+  .dirBtn {
+    width: 48px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+  .launchpadRocket {
+    width: 68px;
+  }
+  .creatureAvatar {
+    width: 82px;
+    height: 82px;
+  }
+  .orbitCanvas {
+    min-height: 0;
+  }
+  .orbitPlanetWrap {
+    width: 132px;
+  }
+  .treasureBtn {
+    min-height: 48px;
+    padding: 3px;
+  }
+  .treasureIcon {
+    width: 26px;
+    height: 26px;
+  }
+  .starNode {
+    width: 38px;
+    height: 38px;
+    font-size: 0.88rem;
+  }
+  .hideSpotBtn {
+    width: 62px;
+    height: 52px;
+  }
+  .stageBadgeName {
+    display: none;
+  }
+}
